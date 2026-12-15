@@ -334,6 +334,16 @@ document.getElementById('lock-form').addEventListener('submit', function(e){
 
 window.addEventListener('hashchange', checkAccess);
 
+// Sur la copie Cloudflare (*.pages.dev), les tuiles pointent vers les copies Cloudflare quand elles existent.
+// Sur Vercel ce code ne change rien.
+const CF_COPIES = ['peip2-guide','peip2-hub','peip2-remedial','toeic-correction','toeic-dates','toeic-officiel','toeic-part5-training','polytech-dashboard'];
+function cfUrl(u){
+  if(!/\.pages\.dev$/.test(location.hostname)) return u;
+  const m = /^https:\/\/([a-z0-9-]+)\.vercel\.app(\/.*)?$/.exec(u);
+  if(m && CF_COPIES.includes(m[1])) return 'https://' + m[1] + '.pages.dev' + (m[2]||'');
+  return u;
+}
+
 const projects = [
   {name:"Jury École — Langues", desc:"Planification des jurys de fin d'année : onglets Planning, Étudiants, Synthèse, export PDF/XLS.", cat:"admin", updated:"2026-07-03", priv:false, live:"https://jury-ecole.vercel.app"},
   {name:"KwikTOEIC", desc:"Correction d'examens TOEIC par CSV, clés de correction pour 12 sessions, exports ZG 0/1, ZG EP, OMR.", cat:"admin", updated:"2026-07-03", priv:true, live:"https://toeic-vision-api.vercel.app"},
@@ -396,7 +406,7 @@ function render(query){
     items.forEach(p=>{
       const card = document.createElement('a');
       card.className = 'card';
-      card.href = p.live;
+      card.href = cfUrl(p.live);
       card.target = '_blank';
       card.rel = 'noopener';
       card.innerHTML = `
