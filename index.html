@@ -119,6 +119,8 @@
     display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
     border-bottom:1px solid var(--navy-line);padding-bottom:28px;margin-bottom:32px;flex-wrap:wrap;
   }
+  .logo{height:64px;width:auto;background:#fff;border-radius:10px;padding:6px 14px;opacity:.96;}
+  @media (max-width:640px){.logo{height:48px;}}
   .eyebrow{
     font-family:'JetBrains Mono', monospace;font-size:11px;letter-spacing:0.22em;
     text-transform:uppercase;color:var(--gold);margin:0 0 14px;
@@ -343,6 +345,7 @@
       <p class="eyebrow">Polytech Lille · Département Langues</p>
       <h1>Dashboard <em>des langues</em></h1>
     </div>
+    <img class="logo" src="logo-student.png" alt="Polytech Lille, Université de Lille, Student Dashboard" width="900" height="204">
   </header>
 
   <div class="stats" id="stats"></div>
