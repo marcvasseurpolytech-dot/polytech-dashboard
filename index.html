@@ -164,7 +164,7 @@
 
   /* ----- Carte vedette : Student Portal ----- */
   .hero{
-    position:relative;display:grid;grid-template-columns:1.5fr 1fr;overflow:hidden;margin-bottom:6px;
+    position:relative;display:flex;flex-direction:column;overflow:hidden;
     border:1px solid rgba(196,181,253,0.5);
     background:radial-gradient(ellipse at 0% 0%, rgba(196,181,253,0.14), transparent 55%),
                linear-gradient(180deg, rgba(245,243,255,0.045), rgba(245,243,255,0.01));
@@ -191,12 +191,24 @@
   }
   .hero:hover .cta{background:var(--gold-bright);gap:16px;}
   .hero .url{font-family:'JetBrains Mono', monospace;font-size:11px;color:var(--cream-faint);margin-left:16px;}
-  .pillars{border-left:1px solid var(--navy-line);display:flex;flex-direction:column;}
-  .pillar{flex:1;padding:22px 28px;border-bottom:1px solid var(--navy-line);display:flex;gap:18px;align-items:center;}
-  .pillar:last-child{border-bottom:none;}
-  .pillar .no{font-family:'Playfair Display', serif;font-style:italic;font-size:28px;color:var(--gold);width:34px;flex-shrink:0;}
-  .pillar b{display:block;font-family:'Playfair Display', serif;font-weight:600;font-size:17px;color:var(--cream);margin-bottom:3px;}
-  .pillar span{font-size:12.5px;color:var(--cream-dim);line-height:1.5;}
+  .pillars{border-top:1px solid var(--navy-line);display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;}
+  .pillar{padding:18px 20px;border-right:1px solid var(--navy-line);display:flex;gap:12px;align-items:flex-start;}
+  .pillar:last-child{border-right:none;}
+  .top-row{display:grid;grid-template-columns:1.8fr 1fr;gap:22px;margin-bottom:6px;}
+  .top-row.single{grid-template-columns:1fr;}
+  .top-row > a{height:100%;}
+  .card.big{padding:34px 30px;display:flex;flex-direction:column;}
+  .card.big .ico{width:52px;height:52px;border-radius:12px;}
+  .card.big .ico svg{width:28px;height:28px;}
+  .card.big h3{font-size:clamp(26px,2.6vw,34px);line-height:1.1;}
+  .card.big .eyebrow{color:var(--ink);margin:0 0 12px;}
+  .card.big p.desc{font-size:15px;line-height:1.65;margin:14px 0 22px;}
+  .card.big .meta{margin-top:auto;}
+  .card.big .cta{background:var(--c);align-self:flex-start;margin-bottom:22px;}
+  .card.big:hover .cta{filter:brightness(1.1);}
+  .pillar .no{font-family:'Playfair Display', serif;font-style:italic;font-size:24px;color:var(--gold);width:22px;flex-shrink:0;line-height:1;}
+  .pillar b{display:block;font-family:'Playfair Display', serif;font-weight:600;font-size:15px;color:var(--cream);margin-bottom:3px;}
+  .pillar span{font-size:12px;color:var(--cream-dim);line-height:1.45;}
 
   /* ----- Sections ----- */
   .section-title{display:flex;align-items:center;gap:14px;margin:50px 0 6px;}
@@ -282,9 +294,13 @@
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   }
 
+  @media (max-width:980px){
+    .top-row{grid-template-columns:1fr;}
+  }
   @media (max-width:860px){
-    .hero{grid-template-columns:1fr;}
-    .pillars{border-left:none;border-top:1px solid var(--navy-line);}
+    .pillars{grid-template-columns:1fr;}
+    .pillar{border-right:none;border-bottom:1px solid var(--navy-line);}
+    .pillar:last-child{border-bottom:none;}
     .hero-main{padding:30px 24px 26px;}
     .hero .url{display:block;margin:14px 0 0;}
   }
@@ -294,7 +310,7 @@
     .stats{grid-template-columns:repeat(2,1fr);}
     .stat:nth-child(2){border-right:none;}
     .stat:nth-child(-n+2){border-bottom:1px solid var(--navy-line);}
-    .toggle,a.quick{padding:12px 18px;width:100%;justify-content:center;}
+    .toggle{padding:12px 18px;width:100%;justify-content:center;}
     .section-sub{margin-left:0;}
     .section-title h2{white-space:normal;}
   }
@@ -331,14 +347,10 @@
   <div class="stats" id="stats"></div>
 
   <div class="controls">
-    <input class="search" id="search" type="text" placeholder="Rechercher un outil… (ex. portail, jury, arcade, correction)" aria-label="Rechercher un outil">
-    <a class="quick" id="quick-admin" href="https://polytech-admin.vercel.app" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>
-      <span>Polytech Admin</span>
-    </a>
+    <input class="search" id="search" type="text" placeholder="Search a tool… (e.g. portal, jury, arcade, correction)" aria-label="Search a tool">
     <button class="toggle" id="teacher-toggle" type="button" aria-expanded="false" aria-controls="teacher-zone">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      <span id="teacher-label">Espace enseignant</span>
+      <span id="teacher-label">Teacher zone</span>
       <span class="pill" id="teacher-count"></span>
     </button>
   </div>
@@ -392,6 +404,7 @@ function cfUrl(u){
 }
 
 const ICONS = {
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   book:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v15h6.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
   game:'<rect x="3" y="8" width="18" height="10" rx="3"/><path d="M8 11v4M6 13h4"/><circle cx="15.5" cy="12" r=".8"/><circle cx="17.5" cy="14" r=".8"/>',
   chart:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
@@ -420,7 +433,7 @@ const projects = [
 
   {sec:"autre", name:"Bornes Polytech", desc:"Tableau de bord des bornes de recharge du parking Polytech.", updated:"2026-06-05", priv:false, live:"https://bornes-polytech.vercel.app"},
 
-  {sec:"prof", name:"Polytech Admin", desc:"Suivi académique : présences, scores TOEIC, contrôles continus.", updated:"2026-06-24", priv:true, live:"https://polytech-admin.vercel.app"},
+  {sec:"prof", big:true, name:"Polytech Admin", desc:"Suivi académique : présences, scores TOEIC, contrôles continus.", updated:"2026-06-24", priv:true, live:"https://polytech-admin.vercel.app"},
   {sec:"prof", name:"Suivi Scores TOEIC", desc:"Saisie autonome des scores par partie (Part 1 à 7) avec code secret étudiant, moyennes et conversion via la grille TOEIC, vue d'ensemble administrateur.", updated:"2026-09-25", priv:true, live:"https://polytech-dashboard.vercel.app/toeic-score-tracker.html"},
   {sec:"prof", name:"TOEIC Arcade : suivi des élèves", desc:"Espace enseignant de la borne d'arcade : élèves en ligne, historique des connexions, progression et meilleurs scores dans tous les jeux, code oublié, suppression, export Excel.", updated:"2026-11-11", priv:true, live:"https://letsplay-nine.vercel.app/dashboard/"},
   {sec:"prof", name:"Jury École : Langues", desc:"Planification des jurys de fin d'année : onglets Planning, Étudiants, Synthèse, export PDF/XLS.", updated:"2026-07-03", priv:false, live:"https://jury-ecole.vercel.app"},
@@ -439,18 +452,18 @@ const projects = [
 ];
 
 const sections = {
-  eleves:  {label:"Cours et entraînement", sub:"Pour les élèves : grammaire, cours, vocabulaire et plans de semestre.", icon:"book"},
-  arcade:  {label:"TOEIC Arcade", sub:"Des jeux pour réviser le TOEIC en s'amusant, avec un seul profil élève.", icon:"game"},
-  autre:   {label:"Autres outils", sub:"", icon:"grid"},
-  prof:    {label:"Suivi pédagogique", sub:"Présences, scores, jurys et emplois du temps.", icon:"chart"},
-  sessions:{label:"Organisation des sessions TOEIC", sub:"Calendrier, surveillance, correction et groupes.", icon:"cal"}
+  eleves:  {label:"Courses and training", sub:"For students: grammar, courses, vocabulary and semester plans.", icon:"book"},
+  arcade:  {label:"TOEIC Arcade", sub:"Games to revise for the TOEIC, with a single student profile.", icon:"game"},
+  autre:   {label:"Other tools", sub:"", icon:"grid"},
+  prof:    {label:"Teaching and follow-up", sub:"Attendance, scores, juries and timetables.", icon:"chart"},
+  sessions:{label:"TOEIC sessions", sub:"Calendar, invigilation, marking and groups.", icon:"cal"}
 };
 const publicOrder = ["eleves","arcade","autre"];
 const teacherOrder = ["prof","sessions"];
 
 function fmtDate(d){
   const dt = new Date(d+"T00:00:00");
-  return dt.toLocaleDateString('fr-FR', {day:'2-digit', month:'short', year:'numeric'});
+  return dt.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
 }
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
@@ -465,14 +478,14 @@ function cardHTML(p, muted){
         <div class="card-main">
           <div class="card-top">
             <h3>${esc(p.name)}</h3>
-            <span class="status-dot ${p.priv?'priv':''}" title="${p.priv?'Accès restreint':'Accès libre'}"></span>
+            <span class="status-dot ${p.priv?'priv':''}" title="${p.priv?'Restricted access':'Open access'}"></span>
           </div>
           <p class="desc">${esc(p.desc)}</p>
         </div>
       </div>
       <div class="meta">
-        <span class="tag ${p.priv?'priv':'pub'}">${p.priv?'Restreint':'Public'}</span>
-        <span>MAJ ${fmtDate(p.updated)}</span>
+        <span class="tag ${p.priv?'priv':'pub'}">${p.priv?'Restricted':'Public'}</span>
+        <span>Updated ${fmtDate(p.updated)}</span>
       </div>
     </a>`;
 }
@@ -489,10 +502,10 @@ function sectionHTML(key, items){
 function heroHTML(p){
   return `<a class="hero" href="${cfUrl(p.live)}" target="_blank" rel="noopener">
     <div class="hero-main">
-      <p class="eyebrow">Portail principal</p>
+      <p class="eyebrow">Main portal</p>
       <h2>Student Portal <em>cours et entraînement TOEIC</em></h2>
       <p class="desc">${esc(p.desc)}</p>
-      <span class="cta">Ouvrir le portail <span aria-hidden="true">→</span></span><span class="url">polytech-english.vercel.app</span>
+      <span class="cta">Open the portal <span aria-hidden="true">→</span></span><span class="url">polytech-english.vercel.app</span>
     </div>
     <div class="pillars">
       <div class="pillar"><span class="no">1</span><div><b>Cours d'anglais</b><span>Par classe : TC3, TC4, TC2A3, TC2A4, M1 GC GM, Booster</span></div></div>
@@ -502,42 +515,52 @@ function heroHTML(p){
   </a>`;
 }
 
+function bigHTML(p){
+  return `<a class="card big sec-prof" href="${cfUrl(p.live)}" target="_blank" rel="noopener">
+    <div class="ico">${icon('chart')}</div>
+    <p class="eyebrow" style="margin-top:22px">Teacher tool</p>
+    <h3>${esc(p.name)}</h3>
+    <p class="desc">${esc(p.desc)}</p>
+    <span class="cta">Open <span aria-hidden="true">→</span></span>
+    <div class="meta"><span class="tag priv">Restricted</span><span>Updated ${fmtDate(p.updated)}</span></div>
+  </a>`;
+}
+
 function render(query){
   const container = document.getElementById('sections');
   const q = query.trim().toLowerCase();
   const match = p => !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || (p.kw||'').includes(q);
   let html = "";
 
+  const heroP = projects.find(p=>p.hero && match(p));
+  const bigP = projects.find(p=>p.big && match(p));
+  if(heroP || bigP){
+    html += `<section><div class="section-title">${icon('star')}<h2>Most used</h2><div class="rule"></div><span class="count">${(heroP?1:0)+(bigP?1:0)}</span></div>
+      <p class="section-sub">Your daily tools, shown larger.</p>
+      <div class="top-row${heroP&&bigP?'':' single'}">${heroP?heroHTML(heroP):''}${bigP?bigHTML(bigP):''}</div><div style="height:22px"></div></section>`;
+  }
   publicOrder.forEach(key=>{
-    const items = projects.filter(p=>p.sec===key && !p.hero && match(p));
-    const hero = key==="eleves" ? projects.find(p=>p.hero && match(p)) : null;
-    if(!items.length && !hero) return;
-    if(hero){
-      const s = sections[key];
-      html += `<section class="sec-${key}"><div class="section-title">${icon(s.icon)}<h2>${s.label}</h2><div class="rule"></div><span class="count">${items.length + 1}</span></div>
-        <p class="section-sub">${s.sub}</p>${heroHTML(hero)}<div class="section-gap" style="height:22px"></div>
-        ${items.length?`<div class="grid">${items.map(p=>cardHTML(p,false)).join('')}</div>`:''}</section>`;
-    } else {
-      html += sectionHTML(key, items);
-    }
+    const items = projects.filter(p=>p.sec===key && !p.hero && !p.big && match(p));
+    if(!items.length) return;
+    html += sectionHTML(key, items);
   });
 
   const showTeacher = teacherOpen || q;
   let teacherHTML = "";
   teacherOrder.forEach(key=>{
-    const items = projects.filter(p=>p.sec===key && match(p));
+    const items = projects.filter(p=>p.sec===key && !p.big && match(p));
     if(items.length) teacherHTML += sectionHTML(key, items);
   });
   if(teacherHTML && showTeacher){
-    html += `<div class="teacher-zone" id="teacher-zone"><span class="zone-tag">Espace enseignant</span>${teacherHTML}</div>`;
+    html += `<div class="teacher-zone" id="teacher-zone"><span class="zone-tag">Teacher zone</span>${teacherHTML}</div>`;
   }
 
   const legacy = projects.filter(p=>p.sec==="legacy" && match(p));
   if(legacy.length){
     html += `<details class="fold sec-legacy"${q?' open':''}>
-      <summary>${icon('archive')}<span>Anciens outils</span><span class="count" style="color:var(--cream-faint)">${legacy.length}</span>
+      <summary>${icon('archive')}<span>Legacy tools</span><span class="count" style="color:var(--cream-faint)">${legacy.length}</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-      <div class="fold-body"><p class="note">Contenu repris dans le Student Portal. Ces pages restent en ligne le temps de la transition.</p>
+      <div class="fold-body"><p class="note">Content now lives in the Student Portal. These pages stay online during the transition.</p>
       <div class="grid">${legacy.map(p=>cardHTML(p,true)).join('')}</div></div>
     </details>`;
   }
@@ -554,9 +577,9 @@ function renderStats(){
   const prof = projects.filter(p=>['prof','sessions'].includes(p.sec)).length;
   const restr = projects.filter(p=>p.priv).length;
   document.getElementById('stats').innerHTML = [
-    [total,"Outils"],[eleves,"Pour les élèves"],[prof,"Espace enseignant"],[restr,"Accès restreint"]
+    [total,"Tools"],[eleves,"For students"],[prof,"Teacher zone"],[restr,"Restricted access"]
   ].map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
-  document.getElementById('teacher-count').textContent = prof;
+  document.getElementById('teacher-count').textContent = projects.filter(p=>['prof','sessions'].includes(p.sec) && !p.big).length;
 }
 
 document.getElementById('search').addEventListener('input', (e)=> render(e.target.value));
