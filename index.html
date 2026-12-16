@@ -153,6 +153,14 @@
   .toggle:hover,.toggle[aria-expanded="true"]{border-color:var(--gold);color:var(--gold-bright);}
   .toggle[aria-expanded="true"]{box-shadow:0 0 18px rgba(228,200,120,0.14);}
   .toggle:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+  a.quick{
+    display:inline-flex;align-items:center;gap:10px;color:var(--navy-deep);background:var(--gold);border:1px solid var(--gold);
+    font-family:'JetBrains Mono', monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;padding:0 20px;
+    transition:background .2s ease, box-shadow .2s ease;
+  }
+  a.quick svg{width:16px;height:16px;flex-shrink:0;}
+  a.quick:hover{background:var(--gold-bright);box-shadow:0 0 22px rgba(228,200,120,0.3);}
+  a.quick:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
 
   /* ----- Carte vedette : Student Portal ----- */
   .hero{
@@ -275,7 +283,7 @@
     .stats{grid-template-columns:repeat(2,1fr);}
     .stat:nth-child(2){border-right:none;}
     .stat:nth-child(-n+2){border-bottom:1px solid var(--navy-line);}
-    .toggle{padding:12px 18px;width:100%;justify-content:center;}
+    .toggle,a.quick{padding:12px 18px;width:100%;justify-content:center;}
     .section-sub{margin-left:0;}
     .section-title h2{white-space:normal;}
   }
@@ -313,6 +321,10 @@
 
   <div class="controls">
     <input class="search" id="search" type="text" placeholder="Rechercher un outil… (ex. portail, jury, arcade, correction)" aria-label="Rechercher un outil">
+    <a class="quick" id="quick-admin" href="https://polytech-admin.vercel.app" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>
+      <span>Polytech Admin</span>
+    </a>
     <button class="toggle" id="teacher-toggle" type="button" aria-expanded="false" aria-controls="teacher-zone">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       <span id="teacher-label">Espace enseignant</span>
