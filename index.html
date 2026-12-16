@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard — Polytech Lille</title>
+<title>Dashboard : Polytech Lille</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -116,108 +116,107 @@
   .wrap{max-width:1180px;margin:0 auto;padding:64px 32px 100px;}
 
   header{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    gap:24px;
-    border-bottom:1px solid var(--navy-line);
-    padding-bottom:28px;
-    margin-bottom:40px;
-    flex-wrap:wrap;
+    display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+    border-bottom:1px solid var(--navy-line);padding-bottom:28px;margin-bottom:32px;flex-wrap:wrap;
   }
   .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.22em;
-    text-transform:uppercase;
-    color:var(--gold);
-    margin:0 0 14px;
+    font-family:'JetBrains Mono', monospace;font-size:11px;letter-spacing:0.22em;
+    text-transform:uppercase;color:var(--gold);margin:0 0 14px;
   }
   h1{
-    font-family:'Playfair Display', serif;
-    font-weight:700;
-    font-size:clamp(32px, 4.2vw, 52px);
-    line-height:1.05;
-    margin:0;
-    color:var(--cream);
-    letter-spacing:-0.01em;
+    font-family:'Playfair Display', serif;font-weight:700;font-size:clamp(32px, 4.2vw, 52px);
+    line-height:1.05;margin:0;color:var(--cream);letter-spacing:-0.01em;
   }
   h1 em{font-style:italic;color:var(--gold-bright);font-weight:600;}
-  .header-meta{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    color:var(--cream-faint);
-    text-align:right;
-    line-height:1.8;
-    white-space:nowrap;
-  }
-  .header-meta strong{color:var(--gold);font-weight:500;}
 
-  .stats{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    border:1px solid var(--navy-line);
-    margin-bottom:48px;
-  }
-  .stat{padding:20px 22px;border-right:1px solid var(--navy-line);}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--navy-line);margin-bottom:34px;}
+  .stat{padding:18px 22px;border-right:1px solid var(--navy-line);}
   .stat:last-child{border-right:none;}
-  .stat .n{
-    font-family:'Playfair Display', serif;
-    font-size:32px;font-weight:700;
-    color:var(--gold-bright);line-height:1;
-  }
-  .stat .l{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10px;letter-spacing:0.14em;text-transform:uppercase;
-    color:var(--cream-faint);margin-top:8px;
-  }
+  .stat .n{font-family:'Playfair Display', serif;font-size:30px;font-weight:700;color:var(--gold-bright);line-height:1;}
+  .stat .l{font-family:'JetBrains Mono', monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream-faint);margin-top:8px;}
 
-  .controls{
-    display:flex;gap:14px;align-items:center;margin-bottom:36px;flex-wrap:wrap;
-  }
+  .controls{display:flex;gap:14px;align-items:stretch;margin-bottom:30px;flex-wrap:wrap;}
   .search{
-    flex:1;min-width:220px;background:transparent;
-    border:1px solid var(--navy-line);color:var(--cream);
-    font-family:'JetBrains Mono', monospace;font-size:13px;
-    padding:12px 16px;outline:none;transition:border-color .15s ease, box-shadow .15s ease;
+    flex:1;min-width:220px;background:transparent;border:1px solid var(--navy-line);color:var(--cream);
+    font-family:'JetBrains Mono', monospace;font-size:13px;padding:12px 16px;outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
   }
   .search::placeholder{color:var(--cream-faint);}
   .search:focus{border-color:var(--gold);box-shadow:0 0 14px rgba(228,200,120,0.18);}
-
-  .section-title{display:flex;align-items:baseline;gap:14px;margin:52px 0 22px;}
-  .section-title h2{
-    font-family:'Playfair Display', serif;font-weight:600;font-style:italic;
-    font-size:22px;color:var(--gold-bright);margin:0;white-space:nowrap;
+  .toggle{
+    display:inline-flex;align-items:center;gap:10px;cursor:pointer;background:transparent;color:var(--cream-dim);
+    border:1px solid var(--navy-line);font-family:'JetBrains Mono', monospace;font-size:11px;letter-spacing:0.1em;
+    text-transform:uppercase;padding:0 18px;transition:border-color .2s ease, color .2s ease, box-shadow .2s ease;
   }
+  .toggle svg{width:16px;height:16px;flex-shrink:0;}
+  .toggle .pill{border:1px solid var(--navy-line);padding:1px 7px;font-size:10px;color:var(--cream-faint);}
+  .toggle:hover,.toggle[aria-expanded="true"]{border-color:var(--gold);color:var(--gold-bright);}
+  .toggle[aria-expanded="true"]{box-shadow:0 0 18px rgba(228,200,120,0.14);}
+  .toggle:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+
+  /* ----- Carte vedette : Student Portal ----- */
+  .hero{
+    position:relative;display:grid;grid-template-columns:1.5fr 1fr;overflow:hidden;margin-bottom:6px;
+    border:1px solid rgba(228,200,120,0.5);
+    background:radial-gradient(ellipse at 0% 0%, rgba(228,200,120,0.14), transparent 55%),
+               linear-gradient(180deg, rgba(245,241,230,0.045), rgba(245,241,230,0.01));
+    box-shadow:0 0 0 1px rgba(228,200,120,0.12), 0 0 50px rgba(228,200,120,0.10);
+    transition:box-shadow .3s ease, transform .2s ease, border-color .25s ease;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-40%;left:-20%;width:45%;height:180%;
+    background:linear-gradient(120deg, transparent, rgba(228,200,120,0.14), transparent);
+    transform:rotate(20deg) translateX(-140%);transition:transform .9s ease;pointer-events:none;
+  }
+  .hero:hover{border-color:var(--gold-bright);transform:translateY(-2px);
+    box-shadow:0 0 0 1px rgba(228,200,120,0.4), 0 0 70px rgba(228,200,120,0.2), inset 0 0 40px rgba(228,200,120,0.05);}
+  .hero:hover::before{transform:rotate(20deg) translateX(260%);}
+  .hero:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+  .hero-main{padding:38px 40px 34px;}
+  .hero h2{font-family:'Playfair Display', serif;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.08;margin:0 0 6px;color:var(--cream);}
+  .hero h2 em{display:block;font-size:0.5em;font-weight:600;color:var(--gold-bright);margin-top:8px;letter-spacing:0.01em;}
+  .hero p.desc{font-size:15px;color:var(--cream-dim);line-height:1.65;margin:18px 0 24px;max-width:56ch;}
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono', monospace;font-size:11px;
+    letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--navy-deep);background:var(--gold);padding:12px 22px;
+    transition:background .2s ease, gap .2s ease;
+  }
+  .hero:hover .cta{background:var(--gold-bright);gap:16px;}
+  .hero .url{font-family:'JetBrains Mono', monospace;font-size:11px;color:var(--cream-faint);margin-left:16px;}
+  .pillars{border-left:1px solid var(--navy-line);display:flex;flex-direction:column;}
+  .pillar{flex:1;padding:22px 28px;border-bottom:1px solid var(--navy-line);display:flex;gap:18px;align-items:center;}
+  .pillar:last-child{border-bottom:none;}
+  .pillar .no{font-family:'Playfair Display', serif;font-style:italic;font-size:28px;color:var(--gold);width:34px;flex-shrink:0;}
+  .pillar b{display:block;font-family:'Playfair Display', serif;font-weight:600;font-size:17px;color:var(--cream);margin-bottom:3px;}
+  .pillar span{font-size:12.5px;color:var(--cream-dim);line-height:1.5;}
+
+  /* ----- Sections ----- */
+  .section-title{display:flex;align-items:center;gap:14px;margin:50px 0 6px;}
+  .section-title svg{width:20px;height:20px;color:var(--gold);flex-shrink:0;}
+  .section-title h2{font-family:'Playfair Display', serif;font-weight:600;font-style:italic;font-size:22px;color:var(--gold-bright);margin:0;white-space:nowrap;}
   .section-title .rule{flex:1;height:1px;background:var(--navy-line);}
   .section-title .count{font-family:'JetBrains Mono', monospace;font-size:11px;color:var(--cream-faint);}
+  .section-sub{font-size:13.5px;color:var(--cream-faint);margin:0 0 22px 34px;font-style:italic;}
+  .hero + .section-gap{height:22px;}
 
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
-    gap:22px;
+  .teacher-zone{margin-top:56px;padding-top:6px;border-top:1px dashed rgba(228,200,120,0.35);position:relative;}
+  .teacher-zone > .zone-tag{
+    position:absolute;top:-10px;left:0;background:var(--navy);padding:0 12px 0 0;
+    font-family:'JetBrains Mono', monospace;font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);
   }
 
-  /* Luminous card frame */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:22px;}
+
   .card{
-    position:relative;
-    display:block;
-    padding:26px 24px;
+    position:relative;display:block;padding:26px 24px;
     background:linear-gradient(180deg, rgba(245,241,230,0.025), rgba(245,241,230,0.005));
-    border:1px solid var(--navy-line);
-    cursor:pointer;
-    overflow:hidden;
+    border:1px solid var(--navy-line);cursor:pointer;overflow:hidden;
     transition:border-color .25s ease, transform .2s ease, box-shadow .25s ease;
   }
   .card::before{
-    content:"";
-    position:absolute;
-    top:-40%;left:-20%;
-    width:60%;height:180%;
+    content:"";position:absolute;top:-40%;left:-20%;width:60%;height:180%;
     background:linear-gradient(120deg, transparent, rgba(228,200,120,0.16), transparent);
-    transform:rotate(20deg) translateX(-120%);
-    transition:transform .7s ease;
-    pointer-events:none;
+    transform:rotate(20deg) translateX(-120%);transition:transform .7s ease;pointer-events:none;
   }
   .card:hover{
     border-color:var(--gold);
@@ -226,28 +225,37 @@
   }
   .card:hover::before{transform:rotate(20deg) translateX(60%);}
   .card:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+  .card.muted{opacity:.72;}
+  .card.muted:hover{opacity:1;}
 
   .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;}
-  .card h3{
-    font-family:'Playfair Display', serif;font-size:18.5px;font-weight:600;
-    margin:0;color:var(--cream);line-height:1.3;
-  }
-  .status-dot{
-    flex-shrink:0;width:7px;height:7px;border-radius:50%;margin-top:7px;
-    background:var(--ok);box-shadow:0 0 6px var(--ok);
-  }
+  .card h3{font-family:'Playfair Display', serif;font-size:18.5px;font-weight:600;margin:0;color:var(--cream);line-height:1.3;}
+  .status-dot{flex-shrink:0;width:7px;height:7px;border-radius:50%;margin-top:7px;background:var(--ok);box-shadow:0 0 6px var(--ok);}
   .status-dot.priv{background:var(--priv);box-shadow:0 0 6px var(--priv);}
-
   .card p.desc{font-size:13.5px;color:var(--cream-dim);line-height:1.55;margin:0 0 18px;}
 
   .meta{
-    font-family:'JetBrains Mono', monospace;font-size:10.5px;color:var(--cream-faint);
-    letter-spacing:0.03em;display:flex;gap:10px;flex-wrap:wrap;
-    padding-top:14px;border-top:1px solid var(--navy-line);
+    font-family:'JetBrains Mono', monospace;font-size:10.5px;color:var(--cream-faint);letter-spacing:0.03em;
+    display:flex;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--navy-line);
   }
   .tag{border:1px solid var(--navy-line);padding:2px 7px;}
   .tag.priv{color:var(--priv);border-color:rgba(181,122,90,0.4);}
   .tag.pub{color:var(--ok);border-color:rgba(127,163,122,0.4);}
+
+  /* ----- Anciens outils repliés ----- */
+  details.fold{margin-top:56px;border:1px solid var(--navy-line);}
+  details.fold > summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 22px;
+    font-family:'JetBrains Mono', monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream-dim);
+  }
+  details.fold > summary::-webkit-details-marker{display:none;}
+  details.fold > summary svg{width:18px;height:18px;color:var(--gold);}
+  details.fold > summary .chev{margin-left:auto;transition:transform .25s ease;color:var(--gold);}
+  details.fold[open] > summary .chev{transform:rotate(180deg);}
+  details.fold > summary:hover{color:var(--gold-bright);}
+  details.fold > summary:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px;}
+  details.fold .fold-body{padding:6px 22px 26px;}
+  details.fold .fold-body p.note{font-size:13.5px;color:var(--cream-faint);font-style:italic;margin:0 0 20px;}
 
   footer{
     margin-top:70px;padding-top:24px;border-top:1px solid var(--navy-line);
@@ -255,12 +263,21 @@
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   }
 
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;}
+    .pillars{border-left:none;border-top:1px solid var(--navy-line);}
+    .hero-main{padding:30px 24px 26px;}
+    .hero .url{display:block;margin:14px 0 0;}
+  }
   @media (max-width:640px){
     .wrap{padding:40px 18px 70px;}
     header{flex-direction:column;align-items:flex-start;}
-    .header-meta{text-align:left;}
     .stats{grid-template-columns:repeat(2,1fr);}
     .stat:nth-child(2){border-right:none;}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--navy-line);}
+    .toggle{padding:12px 18px;width:100%;justify-content:center;}
+    .section-sub{margin-left:0;}
+    .section-title h2{white-space:normal;}
   }
   .hidden{display:none !important;}
 
@@ -288,18 +305,25 @@
   <header>
     <div>
       <p class="eyebrow">Polytech Lille · Département Langues</p>
-      <h1>Dashboard</h1>
+      <h1>Dashboard <em>des langues</em></h1>
     </div>
   </header>
 
+  <div class="stats" id="stats"></div>
+
   <div class="controls">
-    <input class="search" id="search" type="text" placeholder="Rechercher un outil… (ex. jury, forms, correction)">
+    <input class="search" id="search" type="text" placeholder="Rechercher un outil… (ex. portail, jury, arcade, correction)" aria-label="Rechercher un outil">
+    <button class="toggle" id="teacher-toggle" type="button" aria-expanded="false" aria-controls="teacher-zone">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span id="teacher-label">Espace enseignant</span>
+      <span class="pill" id="teacher-count"></span>
+    </button>
   </div>
 
   <div id="sections"></div>
 
   <footer>
-    <span>Marc Vasseur — marc.vasseur@polytech-lille.fr</span>
+    <span>Marc Vasseur · marc.vasseur@polytech-lille.fr</span>
     <span id="footer-date"></span>
   </footer>
 </div>
@@ -344,95 +368,176 @@ function cfUrl(u){
   return u;
 }
 
+const ICONS = {
+  book:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v15h6.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
+  game:'<rect x="3" y="8" width="18" height="10" rx="3"/><path d="M8 11v4M6 13h4"/><circle cx="15.5" cy="12" r=".8"/><circle cx="17.5" cy="14" r=".8"/>',
+  chart:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  grid:'<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+  archive:'<rect x="3" y="4" width="18" height="5"/><path d="M5 9v10h14V9M10 13h4"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+
+// sec : eleves | arcade | autre | prof | sessions | legacy
 const projects = [
-  {name:"Jury École — Langues", desc:"Planification des jurys de fin d'année : onglets Planning, Étudiants, Synthèse, export PDF/XLS.", cat:"admin", updated:"2026-07-03", priv:false, live:"https://jury-ecole.vercel.app"},
-  {name:"KwikTOEIC", desc:"Correction d'examens TOEIC par CSV, clés de correction pour 12 sessions, exports ZG 0/1, ZG EP, OMR.", cat:"admin", updated:"2026-07-03", priv:true, live:"https://toeic-vision-api.vercel.app"},
-  {name:"Calendrier TOEIC", desc:"Page d'information des sessions TOEIC officielles, panneau admin protégé.", cat:"admin", updated:"2026-07-02", priv:false, live:"https://toeic-dates.vercel.app"},
-  {name:"TOEIC Officiel", desc:"Gestion et présentation animée des scores TOEIC officiels, projetable en salle d'examen.", cat:"admin", updated:"2026-07-01", priv:false, live:"https://toeic-officiel.vercel.app"},
-  {name:"Surveillance TOEIC", desc:"Suivi des sessions et affectations de surveillants sur plusieurs amphithéâtres.", cat:"admin", updated:"2026-06-30", priv:true, live:"https://toeic-surveillance.vercel.app"},
-  {name:"TOEIC Forms Hub", desc:"Hub d'envoi d'exercices Google Forms, suivi par groupe, envoi WhatsApp, tableau de bord.", cat:"admin", updated:"2026-06-29", priv:true, live:"https://toeic-forms-hub.vercel.app"},
-  {name:"Polytech Admin", desc:"Suivi académique : présences, scores TOEIC, contrôles continus.", cat:"admin", updated:"2026-06-24", priv:true, live:"https://polytech-admin.vercel.app"},
-  {name:"TOEIC Correction", desc:"Application de correction d'examens TOEIC à partir des feuilles de réponses.", cat:"admin", updated:"2026-06-09", priv:false, live:"https://toeic-correction.vercel.app"},
-  {name:"TOEIC Groups Manager", desc:"Formation de groupes par niveau et affectation des enseignants — v2.0.", cat:"admin", updated:"2026-07-03", priv:false, live:"https://toeic-groups-manager.vercel.app"},
-  {name:"Emplois du temps des langues", desc:"Construction des emplois du temps par semestre (S5 à S10) : groupes, enseignants, salles, cours avec nombre de séances à placer, placement par numéros de semaine, contrôle des conflits. Cette page est la vue de projection en lecture seule ; l'administration (mot de passe) est sur /admin.", cat:"admin", updated:"2026-11-18", priv:false, live:"https://edt-polytech.vercel.app"},
-  {name:"Bornes Polytech", desc:"Tableau de bord des bornes de recharge du parking Polytech.", cat:"autre", updated:"2026-06-05", priv:false, live:"https://bornes-polytech.vercel.app"},
-  {name:"Vocabulaire anglais", desc:"Vocabulaire personnel de 110 mots et expressions, dont 37 d'argot : trois mots tirés au hasard à chaque visite avec rappel espacé, onglet de suivi (série, réussite, mots à surveiller), synchronisation optionnelle, liste recherchable, fiches, quiz, transcription phonétique, synonymes et exemples. Lisible sur iPhone.", cat:"autre", updated:"2026-11-09", priv:false, live:"https://polytech-dashboard.vercel.app/vocabulaire.html"},
-  {name:"PEIP2 — Hub Anglais", desc:"Hub de cours d'anglais PEIP2 : grammaire G01-G21, vocabulaire, verbes irreguliers, WH Questions, exercices supplementaires avec corriges et rappels grammaticaux projetables.", cat:"cours", updated:"2026-07-07", priv:false, live:"https://peip2-hub.vercel.app"},
-  {name:"Plan de semestre : TC3", desc:"Slides de présentation du semestre : objectifs oraux, étapes clés, exposé individuel de 3 minutes, calendrier TOEIC, groupes WhatsApp.", cat:"cours", updated:"2026-09-02", priv:false, live:"https://polytech-dashboard.vercel.app/tc3-semester-plan.html"},
-  {name:"Plan de semestre : TC4", desc:"Slides de présentation du semestre : objectifs oraux, formats récurrents (débats, devil's advocate, revue de presse), poster de recherche, résumé de texte final.", cat:"cours", updated:"2026-09-02", priv:false, live:"https://polytech-dashboard.vercel.app/tc4-semester-plan.html"},
-  {name:"TOEIC Part 5 — Entraînement", desc:"10 tests d'entraînement autonome (30 questions chacun), correction française détaillée, ouverture des tests programmable par date via panneau admin.", cat:"cours", updated:"2026-09-02", priv:false, live:"https://toeic-part5-training.vercel.app"},
-  {name:"PEIP2 Guide", desc:"Guide autonome de grammaire en 4 modules (les deux présents, causatif, génitif/réciproques, exclamatives) : cours court, correction phrase par phrase avec explications, barre de progression.", cat:"cours", updated:"2026-09-18", priv:false, live:"https://peip2-guide.vercel.app"},
-  {name:"TC3Gr4 Part 5", desc:"Hub Part 5 (23 exercices) et Part 6 (6 tests), plus un prototype Part 2 en synthèse vocale, suivi des envois par groupe.", cat:"cours", updated:"2026-09-24", priv:false, live:"https://toeic-part5-hub-2.vercel.app"},
-  {name:"Suivi Scores TOEIC", desc:"Saisie autonome des scores par partie (Part 1 à 7) avec code secret étudiant, moyennes et conversion via la grille TOEIC, vue d'ensemble administrateur.", cat:"admin", updated:"2026-09-25", priv:true, live:"https://polytech-dashboard.vercel.app/toeic-score-tracker.html"},
-  {name:"TOEIC Entraînement Complet", desc:"Tests blancs complets (Listening/Reading) en conditions réelles, compte étudiant avec code secret, feuille de réponses type TOEIC, audio streamé, correction immédiate et historique des scores.", cat:"cours", updated:"2026-09-27", priv:false, live:"https://toeic-entrainement-eight.vercel.app"},
-  {name:"TOEIC Part 7 : Entraînement", desc:"Trois tests (A, B, C) de 54 questions chacun au format officiel (documents seuls, doubles et triples), chrono de 52 minutes sauvegardé, verrouillage à la fin du temps, correction détaillée avec vocabulaire et traduction, niveau estimé A1 à C1. Connexion via le portail TOEIC Entraînement (carte Part 7 Training).", cat:"cours", updated:"2026-11-06", priv:false, live:"https://toeic-entrainement-eight.vercel.app/?part=7"},
-  {name:"TOEIC Arcade : suivi des élèves", desc:"Espace enseignant unique de la borne d'arcade : nombre d'élèves en ligne, historique des connexions, progression et meilleurs scores dans tous les jeux (Scramble, TOEICnoid, TOEICdig, TOEICgalaxy, TOEICrunner, TOEICgrid, Word Bridge, Arrow Escape, Christmas Village), code oublié, suppression, export Excel.", cat:"admin", updated:"2026-11-11", priv:true, live:"https://letsplay-nine.vercel.app/dashboard/"},
-  {name:"Arrow Escape TOEIC", desc:"Jeu de flèches à débloquer en répondant à des questions TOEIC (connecteurs, verbes irréguliers, vocabulaire, word families, prépositions, collocations, synonymes, phrasal verbs, traduction), bonus vie et BOOM, profil élève (nom + code à 4 chiffres) avec sauvegarde de la progression.", cat:"cours", updated:"2026-11-04", priv:false, live:"https://letsplay-nine.vercel.app"},
-  {name:"Word Bridge TOEIC", desc:"Jeu de pont à construire planche par planche en répondant à des questions TOEIC (mêmes types que Arrow Escape), chronomètre par question, 5 vies, monstre Chomp qui mord à chaque erreur (verbes irréguliers), cadeaux en parachute pour regagner une vie, lever de soleil et oiseaux, pièces, boutique de décorations, avion bonus et défi Chomp toutes les 3 bonnes réponses, poissons qui sautent, améliorations du pont à acheter, de la passerelle de corde au pont de Normandie, avec vocabulaire de génie civil, puis la tour Eiffel et la pyramide du Louvre (Paris) et la statue de la Liberté (New York) à construire, avec améliorations, feux d'artifice et couleurs de scintillement à acheter. Même profil élève que Arrow Escape (nom + code à 4 chiffres).", cat:"cours", updated:"2026-11-05", priv:false, live:"https://letsplay-nine.vercel.app/wordbridge/"},
-  {name:"Christmas Village TOEIC", desc:"Jeu de village de Noël en pixel art à construire en répondant à des questions TOEIC (mêmes types que Arrow Escape et Word Bridge) : 10 pièces par bonne réponse, boutique de maisons, commerces, sapins, bonhommes de neige, Père Noël, traîneau et rennes, guirlandes et effets du ciel, tout est personnalisable (couleur et scintillement des lumières, fenêtres, fumée des cheminées). Le gobelin Grumbo abîme le village à chaque erreur (verbes irréguliers), calendrier de l'Avent, lettres du Père Noël, cadeaux en parachute, coffres mystères, cinq étapes et décollage de la nuit de Noël. Même profil élève (nom + code à 4 chiffres).", cat:"cours", updated:"2026-11-05", priv:false, live:"https://letsplay-nine.vercel.app/noel/"},
-  {name:"PEIP2 Remedial", desc:"Exercices de grammaire anglaise interactifs pour les PEIP2 (G01 deux présents, G02 prétérit, G03 present perfect, G04 tous les temps, G05 voix passive), correction immédiate avec explications, historique des exercices, carnet de correction et envoi de phrases vers ses notes de révision. Compte élève (nom + code à 4 chiffres) validé par l'enseignant, leçons ouvertes par l'enseignant.", cat:"cours", updated:"2026-11-07", priv:false, live:"https://peip2-remedial.vercel.app"},
-  {name:"TOEIC Arcade : page d'accueil élèves", desc:"Un seul lien à donner aux élèves : ils se connectent une fois (nom + code à 4 chiffres, le même profil partout), puis choisissent leur jeu (Scramble, Word Bridge, Arrow Escape, Christmas Village) avec leur meilleur score affiché sur chaque carte.", cat:"cours", updated:"2026-11-10", priv:false, live:"https://letsplay-nine.vercel.app/hub/"},
-  {name:"Scramble TOEIC", desc:"Jeu d'arcade Scramble (Konami, 1981) refait en HD : six niveaux (montagnes, caverne, météores, ville, labyrinthe, base), lasers et bombes (deux à la fois), réservoirs FUEL à détruire. Chaque FUEL porte un mot sur un fanion ; en le détruisant, sa traduction française file dans le panneau VOCABULARY, avec un récapitulatif en fin de partie. Le contenu change à chaque boucle (base détruite) : connecteurs logiques, puis verbes irréguliers, puis vocabulaire TOEIC. Profil élève (nom + code à 4 chiffres, le même que les autres jeux) : les mots collectés (200 au total) sont sauvegardés en ligne et listés par deck. Clavier : flèche gauche laser, flèche droite bombe, ZQSD pour se déplacer, H pour HD / rétro.", cat:"cours", updated:"2026-11-10", priv:false, live:"https://letsplay-nine.vercel.app/scramble/"},
+  {hero:true, kw:"part 1 part 2 part 3 part 4 part 5 part 6 part 7 toeic entraînement complet tests blancs full listening reading cours", sec:"eleves", name:"Student Portal : cours et entraînement TOEIC", desc:"Cours d'anglais par classe (TC3, TC4, TC2A3, TC2A4, M1 GC GM, Booster), entraînement TOEIC Part 1 à 7, tests complets Listening et Reading, corrections détaillées, comptes élèves et historique des scores.", updated:"2026-12-16", priv:false, live:"https://polytech-english.vercel.app"},
+
+  {sec:"eleves", name:"PEIP2 : Hub Anglais", desc:"Hub de cours d'anglais PEIP2 : grammaire G01-G21, vocabulaire, verbes irréguliers, WH Questions, exercices supplémentaires avec corrigés et rappels grammaticaux projetables.", updated:"2026-07-07", priv:false, live:"https://peip2-hub.vercel.app"},
+  {sec:"eleves", name:"PEIP2 Guide", desc:"Guide autonome de grammaire en 4 modules (les deux présents, causatif, génitif et réciproques, exclamatives) : cours court, correction phrase par phrase avec explications, barre de progression.", updated:"2026-09-18", priv:false, live:"https://peip2-guide.vercel.app"},
+  {sec:"eleves", name:"PEIP2 Remedial", desc:"Exercices de grammaire interactifs pour les PEIP2 (G01 deux présents à G05 voix passive), correction immédiate avec explications, carnet de correction. Compte élève (nom + code à 4 chiffres) validé par l'enseignant, leçons ouvertes par l'enseignant.", updated:"2026-11-07", priv:false, live:"https://peip2-remedial.vercel.app"},
+  {sec:"eleves", name:"Plan de semestre : TC3", desc:"Slides de présentation du semestre : objectifs oraux, étapes clés, exposé individuel de 3 minutes, calendrier TOEIC, groupes WhatsApp.", updated:"2026-09-02", priv:false, live:"https://polytech-dashboard.vercel.app/tc3-semester-plan.html"},
+  {sec:"eleves", name:"Plan de semestre : TC4", desc:"Slides de présentation du semestre : objectifs oraux, formats récurrents (débats, devil's advocate, revue de presse), poster de recherche, résumé de texte final.", updated:"2026-09-02", priv:false, live:"https://polytech-dashboard.vercel.app/tc4-semester-plan.html"},
+  {sec:"eleves", name:"Vocabulaire anglais", desc:"Vocabulaire personnel de 110 mots et expressions, dont 37 d'argot : trois mots tirés au hasard à chaque visite avec rappel espacé, suivi de la série, fiches, quiz et transcription phonétique. Lisible sur iPhone.", updated:"2026-11-09", priv:false, live:"https://polytech-dashboard.vercel.app/vocabulaire.html"},
+
+  {sec:"arcade", name:"TOEIC Arcade : page d'accueil élèves", desc:"Un seul lien à donner aux élèves : ils se connectent une fois (nom + code à 4 chiffres, le même profil partout), puis choisissent leur jeu avec leur meilleur score affiché sur chaque carte.", updated:"2026-11-10", priv:false, live:"https://letsplay-nine.vercel.app/hub/"},
+  {sec:"arcade", name:"Arrow Escape TOEIC", desc:"Jeu de flèches à débloquer en répondant à des questions TOEIC (connecteurs, verbes irréguliers, vocabulaire, prépositions, phrasal verbs, traduction), vies, bonus BOOM, profil élève avec sauvegarde de la progression.", updated:"2026-11-04", priv:false, live:"https://letsplay-nine.vercel.app"},
+  {sec:"arcade", name:"Word Bridge TOEIC", desc:"Jeu de pont à construire planche par planche en répondant à des questions TOEIC : 5 vies, monstre Chomp qui mord à chaque erreur, cadeaux en parachute, pièces et boutique, du pont de corde au pont de Normandie, puis la tour Eiffel et la statue de la Liberté.", updated:"2026-11-05", priv:false, live:"https://letsplay-nine.vercel.app/wordbridge/"},
+  {sec:"arcade", name:"Christmas Village TOEIC", desc:"Jeu de village de Noël en pixel art à construire en répondant à des questions TOEIC : pièces, boutique de maisons et décorations, Père Noël et traîneau, calendrier de l'Avent. Le gobelin Grumbo abîme le village à chaque erreur.", updated:"2026-11-05", priv:false, live:"https://letsplay-nine.vercel.app/noel/"},
+  {sec:"arcade", name:"Scramble TOEIC", desc:"Remake HD du jeu d'arcade Scramble (Konami, 1981) : six niveaux, lasers et bombes, réservoirs FUEL portant chacun un mot dont la traduction s'ajoute au panneau VOCABULARY. Contenu qui change à chaque boucle : connecteurs logiques, verbes irréguliers, vocabulaire TOEIC.", updated:"2026-11-10", priv:false, live:"https://letsplay-nine.vercel.app/scramble/"},
+
+  {sec:"autre", name:"Bornes Polytech", desc:"Tableau de bord des bornes de recharge du parking Polytech.", updated:"2026-06-05", priv:false, live:"https://bornes-polytech.vercel.app"},
+
+  {sec:"prof", name:"Polytech Admin", desc:"Suivi académique : présences, scores TOEIC, contrôles continus.", updated:"2026-06-24", priv:true, live:"https://polytech-admin.vercel.app"},
+  {sec:"prof", name:"Suivi Scores TOEIC", desc:"Saisie autonome des scores par partie (Part 1 à 7) avec code secret étudiant, moyennes et conversion via la grille TOEIC, vue d'ensemble administrateur.", updated:"2026-09-25", priv:true, live:"https://polytech-dashboard.vercel.app/toeic-score-tracker.html"},
+  {sec:"prof", name:"TOEIC Arcade : suivi des élèves", desc:"Espace enseignant de la borne d'arcade : élèves en ligne, historique des connexions, progression et meilleurs scores dans tous les jeux, code oublié, suppression, export Excel.", updated:"2026-11-11", priv:true, live:"https://letsplay-nine.vercel.app/dashboard/"},
+  {sec:"prof", name:"Jury École : Langues", desc:"Planification des jurys de fin d'année : onglets Planning, Étudiants, Synthèse, export PDF/XLS.", updated:"2026-07-03", priv:false, live:"https://jury-ecole.vercel.app"},
+  {sec:"prof", name:"Emplois du temps des langues", desc:"Construction des emplois du temps par semestre (S5 à S10) : groupes, enseignants, salles, placement par semaines, contrôle des conflits. Cette page est la vue de projection en lecture seule ; l'administration (mot de passe) est sur /admin.", updated:"2026-11-18", priv:false, live:"https://edt-polytech.vercel.app"},
+
+  {sec:"sessions", name:"Calendrier TOEIC", desc:"Page d'information des sessions TOEIC officielles, panneau admin protégé.", updated:"2026-07-02", priv:false, live:"https://toeic-dates.vercel.app"},
+  {sec:"sessions", name:"TOEIC Officiel", desc:"Gestion et présentation animée des scores TOEIC officiels, projetable en salle d'examen.", updated:"2026-07-01", priv:false, live:"https://toeic-officiel.vercel.app"},
+  {sec:"sessions", name:"Surveillance TOEIC", desc:"Suivi des sessions et affectations de surveillants sur plusieurs amphithéâtres.", updated:"2026-06-30", priv:true, live:"https://toeic-surveillance.vercel.app"},
+  {sec:"sessions", name:"TOEIC Groups Manager", desc:"Formation de groupes par niveau et affectation des enseignants (v2.0).", updated:"2026-07-03", priv:false, live:"https://toeic-groups-manager.vercel.app"},
+  {sec:"sessions", name:"KwikTOEIC", desc:"Correction d'examens TOEIC par CSV, clés de correction pour 12 sessions, exports ZG 0/1, ZG EP, OMR.", updated:"2026-07-03", priv:true, live:"https://toeic-vision-api.vercel.app"},
+  {sec:"sessions", name:"TOEIC Correction", desc:"Application de correction d'examens TOEIC à partir des feuilles de réponses.", updated:"2026-06-09", priv:false, live:"https://toeic-correction.vercel.app"},
+  {sec:"sessions", name:"TOEIC Forms Hub", desc:"Hub d'envoi d'exercices Google Forms, suivi par groupe, envoi WhatsApp, tableau de bord.", updated:"2026-06-29", priv:true, live:"https://toeic-forms-hub.vercel.app"},
+
+  {sec:"legacy", name:"TOEIC Part 5 : Entraînement", desc:"10 tests d'entraînement autonome (30 questions chacun), correction française détaillée, ouverture des tests programmable par date via panneau admin.", updated:"2026-09-02", priv:false, live:"https://toeic-part5-training.vercel.app"},
+  {sec:"legacy", name:"TC3Gr4 Part 5", desc:"Hub Part 5 (23 exercices) et Part 6 (6 tests), plus un prototype Part 2 en synthèse vocale, suivi des envois par groupe.", updated:"2026-09-24", priv:false, live:"https://toeic-part5-hub-2.vercel.app"}
 ];
 
-const sectionLabels = {admin:"Outils administratifs", cours:"Supports de cours", autre:"Autres outils"};
-const order = ["admin","cours","autre"];
+const sections = {
+  eleves:  {label:"Cours et entraînement", sub:"Pour les élèves : grammaire, cours, vocabulaire et plans de semestre.", icon:"book"},
+  arcade:  {label:"TOEIC Arcade", sub:"Des jeux pour réviser le TOEIC en s'amusant, avec un seul profil élève.", icon:"game"},
+  autre:   {label:"Autres outils", sub:"", icon:"grid"},
+  prof:    {label:"Suivi pédagogique", sub:"Présences, scores, jurys et emplois du temps.", icon:"chart"},
+  sessions:{label:"Organisation des sessions TOEIC", sub:"Calendrier, surveillance, correction et groupes.", icon:"cal"}
+};
+const publicOrder = ["eleves","arcade","autre"];
+const teacherOrder = ["prof","sessions"];
 
 function fmtDate(d){
   const dt = new Date(d+"T00:00:00");
   return dt.toLocaleDateString('fr-FR', {day:'2-digit', month:'short', year:'numeric'});
 }
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+let teacherOpen = false;
+try{ teacherOpen = sessionStorage.getItem('teacherOpen') === '1'; }catch(e){}
+
+function cardHTML(p, muted){
+  return `<a class="card${muted?' muted':''}" href="${cfUrl(p.live)}" target="_blank" rel="noopener">
+      <div class="card-top">
+        <h3>${esc(p.name)}</h3>
+        <span class="status-dot ${p.priv?'priv':''}" title="${p.priv?'Accès restreint':'Accès libre'}"></span>
+      </div>
+      <p class="desc">${esc(p.desc)}</p>
+      <div class="meta">
+        <span class="tag ${p.priv?'priv':'pub'}">${p.priv?'Restreint':'Public'}</span>
+        <span>MAJ ${fmtDate(p.updated)}</span>
+      </div>
+    </a>`;
+}
+
+function sectionHTML(key, items){
+  const s = sections[key];
+  return `<section>
+    <div class="section-title">${icon(s.icon)}<h2>${s.label}</h2><div class="rule"></div><span class="count">${items.length}</span></div>
+    ${s.sub ? `<p class="section-sub">${s.sub}</p>` : '<div style="height:16px"></div>'}
+    <div class="grid">${items.map(p=>cardHTML(p,false)).join('')}</div>
+  </section>`;
+}
+
+function heroHTML(p){
+  return `<a class="hero" href="${cfUrl(p.live)}" target="_blank" rel="noopener">
+    <div class="hero-main">
+      <p class="eyebrow">Portail principal</p>
+      <h2>Student Portal <em>cours et entraînement TOEIC</em></h2>
+      <p class="desc">${esc(p.desc)}</p>
+      <span class="cta">Ouvrir le portail <span aria-hidden="true">→</span></span><span class="url">polytech-english.vercel.app</span>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><span class="no">1</span><div><b>Cours d'anglais</b><span>Par classe : TC3, TC4, TC2A3, TC2A4, M1 GC GM, Booster</span></div></div>
+      <div class="pillar"><span class="no">2</span><div><b>Entraînement TOEIC</b><span>Parts 1 à 7, corrections détaillées, scores et historique</span></div></div>
+      <div class="pillar"><span class="no">3</span><div><b>Tests complets</b><span>Listening et Reading en conditions réelles</span></div></div>
+    </div>
+  </a>`;
+}
 
 function render(query){
   const container = document.getElementById('sections');
-  container.innerHTML = "";
   const q = query.trim().toLowerCase();
+  const match = p => !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || (p.kw||'').includes(q);
+  let html = "";
 
-  order.forEach(cat=>{
-    const items = projects.filter(p=>{
-      const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
-      return p.cat===cat && matchQ;
-    });
-    if(items.length===0) return;
-
-    const section = document.createElement('div');
-    const title = document.createElement('div');
-    title.className = 'section-title';
-    title.innerHTML = `<h2>${sectionLabels[cat]}</h2><div class="rule"></div><span class="count">${items.length}</span>`;
-    section.appendChild(title);
-
-    const grid = document.createElement('div');
-    grid.className = 'grid';
-    items.forEach(p=>{
-      const card = document.createElement('a');
-      card.className = 'card';
-      card.href = cfUrl(p.live);
-      card.target = '_blank';
-      card.rel = 'noopener';
-      card.innerHTML = `
-        <div class="card-top">
-          <h3>${p.name}</h3>
-          <span class="status-dot ${p.priv?'priv':''}" title="${p.priv?'Accès restreint':'Accès libre'}"></span>
-        </div>
-        <p class="desc">${p.desc}</p>
-        <div class="meta">
-          <span class="tag ${p.priv?'priv':'pub'}">${p.priv?'Restreint':'Public'}</span>
-          <span>MAJ ${fmtDate(p.updated)}</span>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-    section.appendChild(grid);
-    container.appendChild(section);
+  publicOrder.forEach(key=>{
+    const items = projects.filter(p=>p.sec===key && !p.hero && match(p));
+    const hero = key==="eleves" ? projects.find(p=>p.hero && match(p)) : null;
+    if(!items.length && !hero) return;
+    if(hero){
+      const s = sections[key];
+      html += `<section><div class="section-title">${icon(s.icon)}<h2>${s.label}</h2><div class="rule"></div><span class="count">${items.length + 1}</span></div>
+        <p class="section-sub">${s.sub}</p>${heroHTML(hero)}<div class="section-gap" style="height:22px"></div>
+        ${items.length?`<div class="grid">${items.map(p=>cardHTML(p,false)).join('')}</div>`:''}</section>`;
+    } else {
+      html += sectionHTML(key, items);
+    }
   });
 
-  if(container.innerHTML === ""){
-    container.innerHTML = `<p style="font-family:'JetBrains Mono',monospace;color:var(--cream-faint);font-size:13px;padding:40px 0;">Aucun outil ne correspond à cette recherche.</p>`;
+  const showTeacher = teacherOpen || q;
+  let teacherHTML = "";
+  teacherOrder.forEach(key=>{
+    const items = projects.filter(p=>p.sec===key && match(p));
+    if(items.length) teacherHTML += sectionHTML(key, items);
+  });
+  if(teacherHTML && showTeacher){
+    html += `<div class="teacher-zone" id="teacher-zone"><span class="zone-tag">Espace enseignant</span>${teacherHTML}</div>`;
   }
+
+  const legacy = projects.filter(p=>p.sec==="legacy" && match(p));
+  if(legacy.length){
+    html += `<details class="fold"${q?' open':''}>
+      <summary>${icon('archive')}<span>Anciens outils</span><span class="count" style="color:var(--cream-faint)">${legacy.length}</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="fold-body"><p class="note">Contenu repris dans le Student Portal. Ces pages restent en ligne le temps de la transition.</p>
+      <div class="grid">${legacy.map(p=>cardHTML(p,true)).join('')}</div></div>
+    </details>`;
+  }
+
+  container.innerHTML = html || `<p style="font-family:'JetBrains Mono',monospace;color:var(--cream-faint);font-size:13px;padding:40px 0;">Aucun outil ne correspond à cette recherche.</p>`;
+
+  const btn = document.getElementById('teacher-toggle');
+  btn.setAttribute('aria-expanded', String(!!showTeacher));
+}
+
+function renderStats(){
+  const total = projects.length;
+  const eleves = projects.filter(p=>['eleves','arcade'].includes(p.sec)).length;
+  const prof = projects.filter(p=>['prof','sessions'].includes(p.sec)).length;
+  const restr = projects.filter(p=>p.priv).length;
+  document.getElementById('stats').innerHTML = [
+    [total,"Outils"],[eleves,"Pour les élèves"],[prof,"Espace enseignant"],[restr,"Accès restreint"]
+  ].map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  document.getElementById('teacher-count').textContent = prof;
 }
 
 document.getElementById('search').addEventListener('input', (e)=> render(e.target.value));
+document.getElementById('teacher-toggle').addEventListener('click', ()=>{
+  teacherOpen = !teacherOpen;
+  try{ sessionStorage.setItem('teacherOpen', teacherOpen ? '1' : '0'); }catch(e){}
+  render(document.getElementById('search').value);
+});
 
+renderStats();
 render('');
 const now = new Date().toLocaleDateString('fr-FR', {day:'2-digit', month:'long', year:'numeric'});
 document.getElementById('footer-date').textContent = now;
