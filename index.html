@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard : Polytech Lille</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#171230;
@@ -27,7 +27,7 @@
       radial-gradient(ellipse at 15% -10%, rgba(167,139,250,0.10), transparent 45%),
       var(--navy);
     color:var(--cream);
-    font-family:'Source Serif 4', serif;
+    font-family:'Inter', sans-serif;
     min-height:100vh;
     -webkit-font-smoothing:antialiased;
   }
@@ -65,7 +65,7 @@
   }
   .lock-box .eyebrow{margin-bottom:10px;}
   .lock-box h2{
-    font-family:'Playfair Display', serif;
+    font-family:'Space Grotesk', sans-serif;
     font-weight:600;
     font-size:22px;
     margin:0 0 8px;
@@ -124,7 +124,7 @@
     text-transform:uppercase;color:var(--gold);margin:0 0 14px;
   }
   h1{
-    font-family:'Playfair Display', serif;font-weight:700;font-size:clamp(32px, 4.2vw, 52px);
+    font-family:'Space Grotesk', sans-serif;font-weight:700;font-size:clamp(32px, 4.2vw, 52px);
     line-height:1.05;margin:0;color:var(--cream);letter-spacing:-0.01em;
   }
   h1 em{font-style:italic;color:var(--gold-bright);font-weight:600;}
@@ -132,7 +132,7 @@
   .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--navy-line);margin-bottom:34px;}
   .stat{padding:18px 22px;border-right:1px solid var(--navy-line);}
   .stat:last-child{border-right:none;}
-  .stat .n{font-family:'Playfair Display', serif;font-size:30px;font-weight:700;color:var(--gold-bright);line-height:1;}
+  .stat .n{font-family:'Space Grotesk', sans-serif;font-size:30px;font-weight:700;color:var(--gold-bright);line-height:1;}
   .stat .l{font-family:'JetBrains Mono', monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream-faint);margin-top:8px;}
 
   .controls{display:flex;gap:14px;align-items:stretch;margin-bottom:30px;flex-wrap:wrap;}
@@ -181,7 +181,7 @@
   .hero:hover::before{transform:rotate(20deg) translateX(260%);}
   .hero:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
   .hero-main{padding:38px 40px 34px;}
-  .hero h2{font-family:'Playfair Display', serif;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.08;margin:0 0 6px;color:var(--cream);}
+  .hero h2{font-family:'Space Grotesk', sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.08;margin:0 0 6px;color:var(--cream);}
   .hero h2 em{display:block;font-size:0.5em;font-weight:600;color:var(--gold-bright);margin-top:8px;letter-spacing:0.01em;}
   .hero p.desc{font-size:15px;color:var(--cream-dim);line-height:1.65;margin:18px 0 24px;max-width:56ch;}
   .cta{
@@ -206,14 +206,14 @@
   .card.big .meta{margin-top:auto;}
   .card.big .cta{background:var(--c);align-self:flex-start;margin-bottom:22px;}
   .card.big:hover .cta{filter:brightness(1.1);}
-  .pillar .no{font-family:'Playfair Display', serif;font-style:italic;font-size:24px;color:var(--gold);width:22px;flex-shrink:0;line-height:1;}
-  .pillar b{display:block;font-family:'Playfair Display', serif;font-weight:600;font-size:15px;color:var(--cream);margin-bottom:3px;}
+  .pillar .no{font-family:'Space Grotesk', sans-serif;font-style:italic;font-size:24px;color:var(--gold);width:22px;flex-shrink:0;line-height:1;}
+  .pillar b{display:block;font-family:'Space Grotesk', sans-serif;font-weight:600;font-size:15px;color:var(--cream);margin-bottom:3px;}
   .pillar span{font-size:12px;color:var(--cream-dim);line-height:1.45;}
 
   /* ----- Sections ----- */
   .section-title{display:flex;align-items:center;gap:14px;margin:50px 0 6px;}
   .section-title svg{width:20px;height:20px;color:var(--ink,var(--gold));flex-shrink:0;}
-  .section-title h2{font-family:'Playfair Display', serif;font-weight:600;font-style:italic;font-size:22px;color:var(--ink,var(--gold-bright));margin:0;white-space:nowrap;}
+  .section-title h2{font-family:'Space Grotesk', sans-serif;font-weight:600;font-style:italic;font-size:22px;color:var(--ink,var(--gold-bright));margin:0;white-space:nowrap;}
   .section-title .rule{flex:1;height:1px;background:var(--navy-line);}
   .section-title .count{font-family:'JetBrains Mono', monospace;font-size:11px;color:var(--cream-faint);}
   .section-sub{font-size:13.5px;color:var(--cream-faint);margin:0 0 22px 34px;font-style:italic;}
@@ -260,7 +260,7 @@
   .card.muted:hover{opacity:1;}
 
   .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
-  .card h3{font-family:'Playfair Display', serif;font-size:18.5px;font-weight:600;margin:0;color:var(--cream);line-height:1.3;}
+  .card h3{font-family:'Space Grotesk', sans-serif;font-size:18.5px;font-weight:600;margin:0;color:var(--cream);line-height:1.3;}
   .status-dot{flex-shrink:0;width:7px;height:7px;border-radius:50%;margin-top:7px;background:var(--ok);box-shadow:0 0 6px var(--ok);}
   .status-dot.priv{background:var(--priv);box-shadow:0 0 6px var(--priv);}
   .card p.desc{font-size:13.5px;color:var(--cream-dim);line-height:1.55;margin:0 0 16px;}
@@ -317,6 +317,7 @@
   .hidden{display:none !important;}
 
   @media (prefers-reduced-motion: reduce){*{transition:none !important;}}
+  .section-title h2,.pillar .no{font-style:normal!important}
 </style>
 </head>
 <body>
