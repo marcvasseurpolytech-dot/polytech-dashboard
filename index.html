@@ -200,8 +200,8 @@
 
   /* ----- Sections ----- */
   .section-title{display:flex;align-items:center;gap:14px;margin:50px 0 6px;}
-  .section-title svg{width:20px;height:20px;color:var(--gold);flex-shrink:0;}
-  .section-title h2{font-family:'Playfair Display', serif;font-weight:600;font-style:italic;font-size:22px;color:var(--gold-bright);margin:0;white-space:nowrap;}
+  .section-title svg{width:20px;height:20px;color:var(--ink,var(--gold));flex-shrink:0;}
+  .section-title h2{font-family:'Playfair Display', serif;font-weight:600;font-style:italic;font-size:22px;color:var(--ink,var(--gold-bright));margin:0;white-space:nowrap;}
   .section-title .rule{flex:1;height:1px;background:var(--navy-line);}
   .section-title .count{font-family:'JetBrains Mono', monospace;font-size:11px;color:var(--cream-faint);}
   .section-sub{font-size:13.5px;color:var(--cream-faint);margin:0 0 22px 34px;font-style:italic;}
@@ -213,12 +213,18 @@
     font-family:'JetBrains Mono', monospace;font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);
   }
 
+  .sec-eleves{--c:#C9A24B;--soft:rgba(201,162,75,.16);--ink:#E4C878;}
+  .sec-arcade{--c:#1D9E75;--soft:rgba(29,158,117,.20);--ink:#9FE1CB;}
+  .sec-autre{--c:#378ADD;--soft:rgba(55,138,221,.20);--ink:#B5D4F4;}
+  .sec-prof{--c:#D85A30;--soft:rgba(216,90,48,.20);--ink:#F5C4B3;}
+  .sec-sessions{--c:#7F77DD;--soft:rgba(127,119,221,.22);--ink:#CECBF6;}
+  .sec-legacy{--c:#878787;--soft:rgba(135,135,135,.18);--ink:#D1D1D1;}
   .grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:22px;}
 
   .card{
     position:relative;display:block;padding:26px 24px;
     background:linear-gradient(180deg, rgba(245,241,230,0.025), rgba(245,241,230,0.005));
-    border:1px solid var(--navy-line);cursor:pointer;overflow:hidden;
+    border:1px solid var(--navy-line);border-left:4px solid var(--c,var(--gold));cursor:pointer;overflow:hidden;
     transition:border-color .25s ease, transform .2s ease, box-shadow .25s ease;
   }
   .card::before{
@@ -227,20 +233,25 @@
     transform:rotate(20deg) translateX(-120%);transition:transform .7s ease;pointer-events:none;
   }
   .card:hover{
-    border-color:var(--gold);
-    box-shadow:0 0 0 1px rgba(228,200,120,0.35), 0 0 30px rgba(228,200,120,0.16), inset 0 0 24px rgba(228,200,120,0.04);
+    border-color:var(--c,var(--gold));
+    box-shadow:0 0 0 1px var(--soft,rgba(228,200,120,0.35)), 0 0 30px var(--soft,rgba(228,200,120,0.16));
     transform:translateY(-2px);
   }
+  .card-row{display:flex;gap:14px;align-items:flex-start;}
+  .ico{width:34px;height:34px;border-radius:8px;background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .ico svg{width:18px;height:18px;}
+  .card-main{flex:1;min-width:0;}
+  .card .meta .tag.when{border:none;padding:2px 0;}
   .card:hover::before{transform:rotate(20deg) translateX(60%);}
   .card:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
   .card.muted{opacity:.72;}
   .card.muted:hover{opacity:1;}
 
-  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
   .card h3{font-family:'Playfair Display', serif;font-size:18.5px;font-weight:600;margin:0;color:var(--cream);line-height:1.3;}
   .status-dot{flex-shrink:0;width:7px;height:7px;border-radius:50%;margin-top:7px;background:var(--ok);box-shadow:0 0 6px var(--ok);}
   .status-dot.priv{background:var(--priv);box-shadow:0 0 6px var(--priv);}
-  .card p.desc{font-size:13.5px;color:var(--cream-dim);line-height:1.55;margin:0 0 18px;}
+  .card p.desc{font-size:13.5px;color:var(--cream-dim);line-height:1.55;margin:0 0 16px;}
 
   .meta{
     font-family:'JetBrains Mono', monospace;font-size:10.5px;color:var(--cream-faint);letter-spacing:0.03em;
@@ -447,12 +458,18 @@ let teacherOpen = false;
 try{ teacherOpen = sessionStorage.getItem('teacherOpen') === '1'; }catch(e){}
 
 function cardHTML(p, muted){
-  return `<a class="card${muted?' muted':''}" href="${cfUrl(p.live)}" target="_blank" rel="noopener">
-      <div class="card-top">
-        <h3>${esc(p.name)}</h3>
-        <span class="status-dot ${p.priv?'priv':''}" title="${p.priv?'Accès restreint':'Accès libre'}"></span>
+  const ik = p.sec==='legacy' ? 'archive' : sections[p.sec].icon;
+  return `<a class="card sec-${p.sec}${muted?' muted':''}" href="${cfUrl(p.live)}" target="_blank" rel="noopener">
+      <div class="card-row">
+        <div class="ico">${icon(ik)}</div>
+        <div class="card-main">
+          <div class="card-top">
+            <h3>${esc(p.name)}</h3>
+            <span class="status-dot ${p.priv?'priv':''}" title="${p.priv?'Accès restreint':'Accès libre'}"></span>
+          </div>
+          <p class="desc">${esc(p.desc)}</p>
+        </div>
       </div>
-      <p class="desc">${esc(p.desc)}</p>
       <div class="meta">
         <span class="tag ${p.priv?'priv':'pub'}">${p.priv?'Restreint':'Public'}</span>
         <span>MAJ ${fmtDate(p.updated)}</span>
@@ -462,7 +479,7 @@ function cardHTML(p, muted){
 
 function sectionHTML(key, items){
   const s = sections[key];
-  return `<section>
+  return `<section class="sec-${key}">
     <div class="section-title">${icon(s.icon)}<h2>${s.label}</h2><div class="rule"></div><span class="count">${items.length}</span></div>
     ${s.sub ? `<p class="section-sub">${s.sub}</p>` : '<div style="height:16px"></div>'}
     <div class="grid">${items.map(p=>cardHTML(p,false)).join('')}</div>
@@ -497,7 +514,7 @@ function render(query){
     if(!items.length && !hero) return;
     if(hero){
       const s = sections[key];
-      html += `<section><div class="section-title">${icon(s.icon)}<h2>${s.label}</h2><div class="rule"></div><span class="count">${items.length + 1}</span></div>
+      html += `<section class="sec-${key}"><div class="section-title">${icon(s.icon)}<h2>${s.label}</h2><div class="rule"></div><span class="count">${items.length + 1}</span></div>
         <p class="section-sub">${s.sub}</p>${heroHTML(hero)}<div class="section-gap" style="height:22px"></div>
         ${items.length?`<div class="grid">${items.map(p=>cardHTML(p,false)).join('')}</div>`:''}</section>`;
     } else {
@@ -517,7 +534,7 @@ function render(query){
 
   const legacy = projects.filter(p=>p.sec==="legacy" && match(p));
   if(legacy.length){
-    html += `<details class="fold"${q?' open':''}>
+    html += `<details class="fold sec-legacy"${q?' open':''}>
       <summary>${icon('archive')}<span>Anciens outils</span><span class="count" style="color:var(--cream-faint)">${legacy.length}</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="fold-body"><p class="note">Contenu repris dans le Student Portal. Ces pages restent en ligne le temps de la transition.</p>
