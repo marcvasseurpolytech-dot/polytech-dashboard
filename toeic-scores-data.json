@@ -883,6 +883,13 @@
           "type": "official",
           "listening": 375,
           "reading": 405
+        },
+        {
+          "date": "2026-12-14",
+          "label": "Entraînement 2 en classe _Mr Chayani",
+          "type": "official",
+          "listening": 450,
+          "reading": 335
         }
       ]
     },
