@@ -3,18 +3,11 @@ const REPO = "marcvasseurpolytech-dot/polytech-dashboard";
 const FILE_PATH = "lectures-lus.json";
 // Dedicated branch: writes must not trigger a production deploy.
 const BRANCH = "data";
-// SHA-256 du code d'accès du dashboard
-const CODE_HASH = "a1442d473c981924e9c99b8760ffce8231a954d91930de29def72f5c3313d90c";
 
 function utf8ToB64(str) {
   let bin = "";
   for (const b of new TextEncoder().encode(str)) bin += String.fromCharCode(b);
   return btoa(bin);
-}
-
-async function sha256(s) {
-  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
-  return Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 const reply = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
@@ -43,10 +36,10 @@ export async function onRequest({ request, env }) {
   try {
     if (request.method === "GET") { return reply(200, (await ghGet(T)).data); }
     if (request.method !== "POST") return reply(405, { error: "Methode non autorisee" });
+    if (!(request.headers.get("content-type") || "").startsWith("application/json")) return reply(415, { error: "JSON attendu" });
     const body = (await request.json().catch(() => null)) || {};
-    if ((await sha256(String(body.code || ""))) !== CODE_HASH) return reply(403, { error: "Code incorrect" });
     const changes = Object.entries(body.changes || {});
-    const valid = ([id, d]) => id.length < 300 && id !== "__proto__" && (d === null || /^\d{4}-\d{2}-\d{2}$/.test(d));
+    const valid = ([id, d]) => id.length < 300 && id !== "__proto__" && (d === null || (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)));
     if (!changes.length || changes.length > 2000 || !changes.every(valid)) return reply(400, { error: "Requete invalide" });
     // Deux coches rapprochees : on relit et on recommence si le fichier a change entre-temps
     for (let i = 0; i < 4; i++) {
