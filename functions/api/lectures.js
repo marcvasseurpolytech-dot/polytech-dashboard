@@ -4,7 +4,7 @@ const FILE_PATH = "lectures-lus.json";
 // Dedicated branch: writes must not trigger a production deploy.
 const BRANCH = "data";
 // SHA-256 du code d'accès du dashboard
-const CODE_HASH = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+const CODE_HASH = "a1442d473c981924e9c99b8760ffce8231a954d91930de29def72f5c3313d90c";
 
 function utf8ToB64(str) {
   let bin = "";
