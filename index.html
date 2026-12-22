@@ -230,6 +230,7 @@
   .sec-eleves{--c:#A78BFA;--soft:rgba(167,139,250,.22);--ink:#DDD6FE;}
   .sec-arcade{--c:#F472B6;--soft:rgba(244,114,182,.20);--ink:#FBCFE8;}
   .sec-autre{--c:#94A3B8;--soft:rgba(148,163,184,.20);--ink:#CBD5E1;}
+  .sec-perso{--c:#6EE7B7;--soft:rgba(110,231,183,.20);--ink:#A7F3D0;}
   .sec-prof{--c:#38BDF8;--soft:rgba(56,189,248,.20);--ink:#BAE6FD;}
   .sec-sessions{--c:#FBBF24;--soft:rgba(251,191,36,.18);--ink:#FDE68A;}
   .sec-legacy{--c:#878787;--soft:rgba(135,135,135,.18);--ink:#D1D1D1;}
@@ -437,6 +438,8 @@ const projects = [
 
   {sec:"autre", name:"Bornes Polytech", desc:"Tableau de bord des bornes de recharge du parking Polytech.", updated:"2026-06-05", priv:false, live:"https://bornes-polytech.vercel.app"},
 
+  {sec:"perso", name:"Mes lectures", desc:"Suivi de mes romans et comics : séries, tomes possédés, lus et à acheter, avec recherche et filtres.", updated:"2026-12-22", priv:false, live:"https://polytech-dashboard.vercel.app/lectures.html"},
+
   {sec:"prof", big:true, name:"Polytech Admin", desc:"Suivi académique : présences, scores TOEIC, contrôles continus.", updated:"2026-06-24", priv:true, live:"https://polytech-admin.vercel.app"},
   {sec:"prof", name:"Suivi Scores TOEIC", desc:"Saisie autonome des scores par partie (Part 1 à 7) avec code secret étudiant, moyennes et conversion via la grille TOEIC, vue d'ensemble administrateur.", updated:"2026-09-25", priv:true, live:"https://polytech-dashboard.vercel.app/toeic-score-tracker.html"},
   {sec:"prof", name:"TOEIC Arcade : suivi des élèves", desc:"Espace enseignant de la borne d'arcade : élèves en ligne, historique des connexions, progression et meilleurs scores dans tous les jeux, code oublié, suppression, export Excel.", updated:"2026-11-11", priv:true, live:"https://letsplay-nine.vercel.app/dashboard/"},
@@ -459,10 +462,11 @@ const sections = {
   eleves:  {label:"Courses and training", sub:"For students: grammar, courses, vocabulary and semester plans.", icon:"book"},
   arcade:  {label:"TOEIC Arcade", sub:"Games to revise for the TOEIC, with a single student profile.", icon:"game"},
   autre:   {label:"Other tools", sub:"", icon:"grid"},
+  perso:   {label:"Perso", sub:"", icon:"book"},
   prof:    {label:"Teaching and follow-up", sub:"Attendance, scores, juries and timetables.", icon:"chart"},
   sessions:{label:"TOEIC sessions", sub:"Calendar, invigilation, marking and groups.", icon:"cal"}
 };
-const publicOrder = ["eleves","arcade","autre"];
+const publicOrder = ["eleves","arcade","autre","perso"];
 const teacherOrder = ["prof","sessions"];
 
 function fmtDate(d){
