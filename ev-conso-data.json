@@ -1,12 +1,4 @@
 {
  "sessions": {},
- "abos": [
-  {
-   "id": "mxzze6kp",
-   "name": "TEST Claude",
-   "price": 1,
-   "from": "2026-12",
-   "to": ""
-  }
- ]
+ "abos": []
 }
