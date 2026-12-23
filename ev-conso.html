@@ -11,12 +11,9 @@ h1{font-size:24px;letter-spacing:-.02em}header small{display:block;color:var(--m
 .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
 .seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font:600 14px inherit;font-family:inherit;color:var(--mut);cursor:pointer}
 .seg button.on{background:var(--ink);color:#fff}.sp{flex:1}
-.top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:14px;margin-bottom:22px}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
-.hero{background:var(--ink);color:#fff;border-color:var(--ink)}
-.lab{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}.hero .lab{color:var(--mint2)}
-.big{font-size:34px;font-weight:750;letter-spacing:-.03em;margin:6px 0 2px}.hero .big{font-size:54px;color:var(--green)}
-.sub{font-size:13px;color:var(--mut)}.hero .sub{color:#b9d6d4}
+.lab{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.sub{font-size:13px;color:var(--mut)}
 h2{font-size:17px;margin:6px 0 12px}
 .months{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:24px}
 .mo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px}
@@ -42,12 +39,14 @@ a{color:var(--teal)}
 dialog{border:0;border-radius:20px;padding:22px;width:min(360px,92vw);margin:auto;color:var(--ink)}dialog::backdrop{background:rgba(16,52,58,.45)}
 label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0}label.f input,label.f select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;font:16px inherit;color:var(--ink);background:#fff}
 .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:600 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.btn.main{background:var(--ink);color:#fff;border-color:var(--ink)}
-#car{display:block;border:0;background:none;padding:2px 0;font:inherit;font-size:13px;color:var(--mut);cursor:pointer;text-align:left}
-.avg{margin-bottom:22px}
-.co2{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 20px;margin-bottom:22px}
-.co2 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.co2 .kp b{display:block;font-size:26px;color:var(--teal)}.co2 .kp span{font-size:12px;color:var(--mut)}
-.co2 .lab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}.co2 p{margin:0;font-size:11.5px;color:var(--mut)}
-@media(max-width:640px){.co2{padding:12px 14px}.co2 .kp b{font-size:19px}}
+#car{display:inline-block;border:1px solid var(--line);border-radius:999px;background:#fff;padding:4px 12px;margin-top:3px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+.band{display:grid;grid-template-columns:repeat(8,auto);justify-content:space-between;gap:12px 10px;background:var(--ink);color:#fff;border-radius:18px;padding:12px 18px}
+.band div{min-width:0}.band span,.band small{display:block;font-size:10px;color:#b9d6d4;white-space:nowrap}
+.band span{font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mint2)}
+.band b{display:block;font-size:21px;font-weight:750;letter-spacing:-.02em;white-space:nowrap}.band div:first-child b{color:var(--green)}
+.how{margin:6px 4px 18px;font-size:11.5px;color:var(--mut)}.how summary{cursor:pointer}.how p{margin:4px 0 0}
+@media(max-width:1000px){.band{grid-template-columns:repeat(4,1fr);justify-content:stretch}}
+@media(max-width:640px){.band{padding:11px 12px;gap:10px 6px}.band span{font-size:9px;letter-spacing:0;white-space:normal}.band small{font-size:9px;white-space:normal}.band b{font-size:16px}}
 .abs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.abs:empty{display:none}
 .ab{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;background:var(--mint2);color:var(--ink);border-radius:999px;padding:2px 8px 2px 2px}
 .ab i{font-style:normal;width:16px;height:16px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:10px}
@@ -64,10 +63,9 @@ footer{margin-top:18px;font-size:12px;color:var(--mut);text-align:center}
 .th{position:relative;width:96px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;font-size:10px;color:var(--mut)}
 .th img{width:100%;height:120px;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px}
 .th button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer}
-@media(max-width:1000px){.months{grid-template-columns:repeat(4,1fr)}.top{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.months{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:640px){
  .wrap{padding:16px 14px 30px}header .sp{display:none}.seg{width:100%}.seg button{flex:1;padding:9px 4px}
- .top{grid-template-columns:repeat(3,1fr);gap:8px}.hero{grid-column:1/-1}.top .card:not(.hero){padding:11px}.top .card:not(.hero) .big{font-size:19px}.top .card:not(.hero) .lab{font-size:10px}.top .card:not(.hero) .sub{display:none}
  .months{grid-template-columns:1fr;gap:8px}
  .mo{display:grid;grid-template-columns:70px 1fr;column-gap:10px}.mh{flex-direction:column;justify-content:center}
  .gauges{flex-direction:column;gap:8px;margin:0}.cap{display:none}
@@ -87,9 +85,7 @@ footer{margin-top:18px;font-size:12px;color:var(--mut);text-align:center}
 <header><div class="bolt">⚡</div><div><h1>EV Conso</h1><button type="button" id="car" title="Changer le nom du véhicule">BMW i4 eDrive40 ✎</button></div><div class="sp"></div>
 <div class="seg" id="years"></div><div class="seg" id="mode"><button data-m="0" class="on">Polytech gratuit</button><button data-m="1">Polytech à 0,2568 €</button></div></header>
 <div id="status" role="status"></div>
-<section class="top" id="top"></section>
-<section class="card avg" id="avg" aria-label="Coût mensuel lissé"></section>
-<section class="co2" id="co2" aria-label="CO2 évité"></section>
+<section id="top" aria-label="Résumé de l'année"></section>
 <label class="drop" id="drop"><div class="ic">+</div><div><b>Ajouter un export MyBMW (Excel) ou des captures</b><span id="hint">Lues ici, sur ton appareil : rien n'est ajouté sans ta validation</span></div><input type="file" id="files" accept="image/*,.xlsx,.xls" multiple hidden></label>
 <div class="thumbs" id="thumbs"></div>
 <div id="review"></div>
@@ -130,7 +126,7 @@ function merge(){
   for(const [k,a] of Object.entries(AUTO)){ const [y,m]=k.split('-'), key=k+'-I4', old=map.get(key);
     map.set(key,{v:'I4',y:+y,m:+m-1,f:a.f,p:a.p,k:(old&&old.k)||EVScan.km(saved.odo,k),auto:a}) }
   S=[...map.values()]; abos=saved.abos||[];
-  document.getElementById('car').textContent=carName()+' ✎';
+  document.getElementById('car').textContent='🚗 '+carName()+' ✎';
   maxF=Math.max(1,...S.map(s=>s.f)); maxP=Math.max(1,...S.map(s=>s.p));
 }
 const n=(x,d=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:true});
@@ -152,12 +148,18 @@ const co2=k=>{const ice=6.5/100*2.69, ev=18/100*0.052, kg=k*(ice-ev);return {kg,
 function render(){
   const a=S.filter(s=>s.y===year), eco=sum(a,s=>calc(s).eco)-aboYear(year), all=sum(S,s=>calc(s).eco)-YEARS().reduce((t,y)=>t+aboYear(y),0);
   document.getElementById('years').innerHTML=YEARS().map(y=>`<button class="${y===year?'on':''}" data-y="${y}">${y}</button>`).join('');
-  document.getElementById('top').innerHTML=`<div class="card hero"><div class="lab">Économie ${year} face au SP98</div><div class="big">${n(eco)} €</div><div class="sub">${n(all)} € depuis 2023 · ${mode?'kWh Polytech comptés au tarif':'kWh Polytech comptés à 0 €'}</div></div>`+
-   [['Rechargé gratuit',n(sum(a,s=>s.f))+' kWh','Polytech et bornes gratuites'],['Payé ailleurs',n(sum(a,s=>s.p))+' €','+ '+n(aboYear(year),2)+' € d\'abonnements'],['Parcouru',n(sum(a,s=>s.k))+' km',new Set(a.map(s=>s.m)).size+' mois saisis'+(a.some(s=>s.auto&&!s.k)?' · km manquants : '+a.filter(s=>s.auto&&!s.k).length+' mois hors économie':'')]].map(([l,v,s])=>`<div class="card"><div class="lab">${l}</div><div class="big">${v}</div><div class="sub">${s}</div></div>`).join('');
-  const c=smooth(year);
-  document.getElementById('avg').innerHTML=`<div class="lab">Coût par mois, lissé sur 12 mois</div><div class="big">${n(c.avg,2)} €</div><div class="sub">${n(c.total,2)} € de ${c.from} à ${c.to}, dont ${n(c.abo,2)} € d'abonnements${c.filled<12?' · seulement '+c.filled+' mois renseignés sur 12':''}</div>`;
-  const g=co2(sum(a,s=>s.k)), gAll=co2(sum(S,s=>s.k));
-  document.getElementById('co2').innerHTML=`<div class="lab">CO2 évité en ${year}, face à une essence</div><div class="kp"><div><b>${n(g.kg/1000,2)} t</b><span>de CO2 évitées</span></div><div><b>${n(g.km)} km</b><span>en voiture essence, pour le même CO2</span></div><div><b>${n(g.trees)}</b><span>arbres pendant un an</span></div></div><p>Depuis 2023 : ${n(gAll.kg/1000,1)} t, soit ${n(gAll.trees)} arbres pendant un an. Estimation : essence 6,5 L/100 km à 2,69 kg par litre, électrique 18 kWh/100 km à 52 g par kWh (mix français, ADEME), 25 kg de CO2 par arbre et par an. Fabrication de la voiture et de la batterie non comptée.</p>`;
+  const c=smooth(year), g=co2(sum(a,s=>s.k)), gAll=co2(sum(S,s=>s.k)), noKm=a.filter(s=>s.auto&&!s.k).length;
+  document.getElementById('top').innerHTML='<div class="band">'+[
+    [`Économie ${year}`,n(eco)+' €',n(all)+' € depuis 2023'],
+    ['Coût par mois',n(c.avg,c.avg%1?2:0)+' €','lissé sur 12 mois'],
+    ['Gratuit',n(sum(a,s=>s.f))+' kWh',''],
+    ['Payé',n(sum(a,s=>s.p))+' €','+ '+n(aboYear(year),2)+' € d\'abos'],
+    ['Parcouru',n(sum(a,s=>s.k))+' km',noKm?noKm+' mois sans km':''],
+    ['CO2 évité',n(g.kg/1000,2)+' t',n(gAll.kg/1000,1)+' t depuis 2023'],
+    ['En essence',n(g.km)+' km','même CO2'],
+    ['Arbres',n(g.trees),'pendant un an']
+  ].map(([l,v,x])=>`<div><span>${l}</span><b>${v}</b><small>${x}</small></div>`).join('')+'</div>'+
+  `<details class="how"><summary>Comment c'est calculé</summary><p>Coût par mois : ${n(c.total,2)} € de ${c.from} à ${c.to}, dont ${n(c.abo,2)} € d'abonnements, divisés par 12${c.filled<12?' ('+c.filled+' mois renseignés)':''}. Économie face au SP98, ${mode?'kWh Polytech comptés au tarif':'kWh Polytech comptés à 0 €'}.</p><p>CO2 : essence 6,5 L/100 km à 2,69 kg par litre, électrique 18 kWh/100 km à 52 g par kWh (mix français, ADEME), 25 kg de CO2 par arbre et par an. Fabrication de la voiture et de la batterie non comptée.</p></details>`;
   document.getElementById('months').innerHTML=M.map((name,m)=>{
     const l=a.filter(x=>x.m===m);
     if(!l.length) return `<div class="mo empty" data-mo="${m}"><div class="mh">${name}</div>${chips(ym(year,m))}<div class="wait">Touche pour saisir</div></div>`;
