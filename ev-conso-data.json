@@ -1,4 +1,365 @@
 {
  "sessions": {},
- "abos": []
+ "abos": [],
+ "charges": {
+  "bmw|2026-06-02T06:45": {
+   "src": "bmw",
+   "d": "2026-06-02T06:45",
+   "kwh": 48,
+   "eur": null,
+   "place": "Avenue Paul Langevin",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-06-12T06:38": {
+   "src": "bmw",
+   "d": "2026-06-12T06:38",
+   "kwh": 33,
+   "eur": null,
+   "place": "Avenue Paul Langevin",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-06-17T06:42": {
+   "src": "bmw",
+   "d": "2026-06-17T06:42",
+   "kwh": 45,
+   "eur": null,
+   "place": "Avenue Paul Langevin",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-06-18T06:42": {
+   "src": "bmw",
+   "d": "2026-06-18T06:42",
+   "kwh": 23,
+   "eur": null,
+   "place": "Avenue Paul Langevin",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-06-24T06:42": {
+   "src": "bmw",
+   "d": "2026-06-24T06:42",
+   "kwh": 54,
+   "eur": null,
+   "place": "Avenue Paul Langevin",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-08-31T07:23": {
+   "src": "bmw",
+   "d": "2026-08-31T07:23",
+   "kwh": 62,
+   "eur": null,
+   "place": "Avenue Paul Langevin",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-10-05T06:54": {
+   "src": "bmw",
+   "d": "2026-10-05T06:54",
+   "kwh": 54,
+   "eur": null,
+   "place": "Avenue Paul Langevin",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-11-26T11:12": {
+   "src": "bmw",
+   "d": "2026-11-26T11:12",
+   "kwh": 45,
+   "eur": null,
+   "place": "Avenue Paul Langevin",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-12-14T06:28": {
+   "src": "bmw",
+   "d": "2026-12-14T06:28",
+   "kwh": 29,
+   "eur": null,
+   "place": "Avenue Paul Langevin",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-31T17:47": {
+   "src": "bmw",
+   "d": "2026-07-31T17:47",
+   "kwh": 18,
+   "eur": null,
+   "place": "Via San Daniele",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-08-01T14:09": {
+   "src": "bmw",
+   "d": "2026-08-01T14:09",
+   "kwh": 12,
+   "eur": null,
+   "place": "Via San Daniele",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-08-02T15:34": {
+   "src": "bmw",
+   "d": "2026-08-02T15:34",
+   "kwh": 13,
+   "eur": null,
+   "place": "Via San Daniele",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-08-03T11:45": {
+   "src": "bmw",
+   "d": "2026-08-03T11:45",
+   "kwh": 7,
+   "eur": null,
+   "place": "Via San Daniele",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-08-05T14:16": {
+   "src": "bmw",
+   "d": "2026-08-05T14:16",
+   "kwh": 4,
+   "eur": null,
+   "place": "Via San Daniele",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-08-06T15:27": {
+   "src": "bmw",
+   "d": "2026-08-06T15:27",
+   "kwh": 17,
+   "eur": null,
+   "place": "Via San Daniele",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-08-07T16:53": {
+   "src": "bmw",
+   "d": "2026-08-07T16:53",
+   "kwh": 34,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-08-07T19:14": {
+   "src": "bmw",
+   "d": "2026-08-07T19:14",
+   "kwh": 25,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-08-08T09:57": {
+   "src": "bmw",
+   "d": "2026-08-08T09:57",
+   "kwh": 32,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-08-08T13:07": {
+   "src": "bmw",
+   "d": "2026-08-08T13:07",
+   "kwh": 34,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-08-08T15:44": {
+   "src": "bmw",
+   "d": "2026-08-08T15:44",
+   "kwh": 32,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-08-16T09:27": {
+   "src": "bmw",
+   "d": "2026-08-16T09:27",
+   "kwh": 37,
+   "eur": null,
+   "place": "HPC/AC Electra",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-08-26T09:23": {
+   "src": "bmw",
+   "d": "2026-08-26T09:23",
+   "kwh": 54,
+   "eur": null,
+   "place": "HPC/AC Electra",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-08-28T12:42": {
+   "src": "bmw",
+   "d": "2026-08-28T12:42",
+   "kwh": 53,
+   "eur": null,
+   "place": "HPC Electra",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-10-26T11:11": {
+   "src": "bmw",
+   "d": "2026-10-26T11:11",
+   "kwh": 53,
+   "eur": null,
+   "place": "HPC/AC Electra",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-10-27T13:51": {
+   "src": "bmw",
+   "d": "2026-10-27T13:51",
+   "kwh": 27,
+   "eur": null,
+   "place": "DC Lidl France SNC",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-10-28T11:31": {
+   "src": "bmw",
+   "d": "2026-10-28T11:31",
+   "kwh": 0.5,
+   "eur": null,
+   "place": "HPC/AC Atlante",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-10-28T11:35": {
+   "src": "bmw",
+   "d": "2026-10-28T11:35",
+   "kwh": 14,
+   "eur": null,
+   "place": "HPC/AC Atlante",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-10-29T12:30": {
+   "src": "bmw",
+   "d": "2026-10-29T12:30",
+   "kwh": 23,
+   "eur": null,
+   "place": "HPC Electra",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-10-29T15:54": {
+   "src": "bmw",
+   "d": "2026-10-29T15:54",
+   "kwh": 45,
+   "eur": null,
+   "place": "18 Rue Colbert",
+   "pub": false,
+   "man": null
+  },
+  "electra|2026-07-31T10:52": {
+   "src": "electra",
+   "d": "2026-07-31T10:52",
+   "kwh": 10.6,
+   "eur": 5.2,
+   "place": "Electra Civezzano - Parco Commerciale",
+   "pub": true,
+   "man": null
+  },
+  "electra|2026-08-16T09:27": {
+   "src": "electra",
+   "d": "2026-08-16T09:27",
+   "kwh": 37.5,
+   "eur": 10.89,
+   "place": "Electra Mons-en-Baroeul - Hôtel F1",
+   "pub": true,
+   "man": null
+  },
+  "electra|2026-08-26T09:23": {
+   "src": "electra",
+   "d": "2026-08-26T09:23",
+   "kwh": 54,
+   "eur": 15.68,
+   "place": "Electra Mons-en-Baroeul - Hôtel F1",
+   "pub": true,
+   "man": null
+  },
+  "electra|2026-08-28T12:42": {
+   "src": "electra",
+   "d": "2026-08-28T12:42",
+   "kwh": 53.6,
+   "eur": 15.56,
+   "place": "Electra Orsay - Grand Frais",
+   "pub": true,
+   "man": null
+  },
+  "electra|2026-10-26T11:11": {
+   "src": "electra",
+   "d": "2026-10-26T11:11",
+   "kwh": 52.8,
+   "eur": 17.97,
+   "place": "Electra Gonfreville-l'Orcher - Centre commercial Océane",
+   "pub": true,
+   "man": null
+  },
+  "electra|2026-10-29T12:30": {
+   "src": "electra",
+   "d": "2026-10-29T12:30",
+   "kwh": 22.5,
+   "eur": 7.68,
+   "place": "Electra Rouen - Grand Frais",
+   "pub": true,
+   "man": null
+  },
+  "atlante|2026-10-28T11:34": {
+   "src": "atlante",
+   "d": "2026-10-28T11:34",
+   "kwh": 0,
+   "eur": 0.02,
+   "place": "Atlante",
+   "pub": true,
+   "man": null
+  },
+  "atlante|2026-10-28T11:37": {
+   "src": "atlante",
+   "d": "2026-10-28T11:37",
+   "kwh": 0,
+   "eur": 0.08,
+   "place": "Atlante",
+   "pub": true,
+   "man": null
+  },
+  "atlante|2026-10-28T11:39": {
+   "src": "atlante",
+   "d": "2026-10-28T11:39",
+   "kwh": 14.29,
+   "eur": 8.06,
+   "place": "Atlante",
+   "pub": true,
+   "man": null
+  },
+  "lidl|2026-10-27T13:55": {
+   "src": "lidl",
+   "d": "2026-10-27T13:55",
+   "kwh": 26.55,
+   "eur": 7.7,
+   "place": "Lidl Villers Bocage",
+   "pub": true,
+   "man": null
+  }
+ },
+ "totals": {
+  "2026-06": 203,
+  "2026-07": 444,
+  "2026-08": 417,
+  "2026-10": 215,
+  "2026-11": 45,
+  "2026-12": 29
+ }
 }
