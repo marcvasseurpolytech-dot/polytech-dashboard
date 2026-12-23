@@ -103,6 +103,38 @@
     for (const m of Object.values(out)) for (const k of ["f", "p", "u", "paid", "bmw"]) m[k] = Math.round(m[k] * 100) / 100;
     return out;
   }
-  const api = { parse, combine, months, validTime, plausible };
+  // export Excel de MyBMW : tableau (lignes de cellules) -> memes objets que la lecture d'image, plus le compteur
+  function fromSheet(table) {
+    const rows = [], totals = {}, odo = {};
+    const h = table.findIndex((r) => r && r.includes("Plug-in date"));
+    if (h < 0) return { rows, totals, odo };
+    const col = (name) => table[h].findIndex((c) => String(c || "").startsWith(name));
+    const [cD, cKm, cPlace, cTag, cE] = ["Plug-in date", "Total mileage", "Charging location", "Tag", "Energy charged"].map(col);
+    for (const r of table.slice(h + 1)) {
+      const a = String((r && r[cD]) || "").match(/^(\d{2})\/(\d{2})\/(20\d\d)\s+(\d{1,2}):(\d{2})/);
+      if (!a) continue;
+      const e = String(r[cE] || "").match(/(<)?\s*(\d+(?:[.,]\d+)?)\s*kWh/);
+      const month = a[3] + "-" + a[2], km = Number(String(r[cKm] || "").replace(/\D/g, ""));
+      if (km) odo[month] = Math.max(odo[month] || 0, km);
+      if (!e) continue;
+      const row = { src: "bmw", d: stamp(a[3], a[2], a[1], a[4], a[5]), kwh: e[1] ? Number(e[2]) / 2 : Number(e[2].replace(",", ".")), eur: null, place: String(r[cPlace] || "").trim(), pub: String(r[cTag] || "").trim() === "Public" };
+      // deux lignes a la meme minute (branchement rate) : on garde la plus grosse
+      const i = rows.findIndex((x) => x.d === row.d);
+      if (i < 0) rows.push(row); else if (row.kwh > rows[i].kwh) rows[i] = row;
+    }
+    for (const r of table.slice(0, h)) {
+      const i = r ? r.indexOf("Total charged") : -1;
+      const v = i < 0 ? null : r.slice(i + 1).find((c) => /kWh/.test(String(c || "")));
+      if (v && rows.length) totals[rows[0].d.slice(0, 7)] = Number(String(v).match(/[\d.]+/)[0]);
+    }
+    return { rows, totals, odo };
+  }
+  // km d'un mois = compteur au dernier branchement du mois moins celui du mois precedent
+  function km(odo, month) {
+    const [y, m] = month.split("-").map(Number), prev = m === 1 ? `${y - 1}-12` : `${y}-${p2(m - 1)}`;
+    return odo && odo[month] && odo[prev] && odo[month] > odo[prev] ? odo[month] - odo[prev] : 0;
+  }
+
+  const api = { fromSheet, km, parse, combine, months, validTime, plausible };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.EVScan = api;
 })(this);

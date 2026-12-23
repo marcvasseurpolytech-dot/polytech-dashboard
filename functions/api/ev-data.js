@@ -51,6 +51,8 @@ function apply(data, body) {
       data.charges[id] = { src: c.src, d: c.d, kwh: c.kwh, eur: c.eur, place: String(c.place || "").slice(0, 80), pub: !!c.pub, man: old.man ?? null };
     }
     for (const [k, v] of Object.entries(totals)) if (month(k) && num(v)) data.totals[k] = v;
+    data.odo = data.odo || {};
+    for (const [k, v] of Object.entries(body.odo || {})) if (month(k) && Number.isFinite(v) && v > 0 && v < 2000000) data.odo[k] = Math.max(data.odo[k] || 0, v);
     return Object.keys(data.charges).length <= 5000;
   }
   if (body.action === "charge-set" || body.action === "charge-del") {

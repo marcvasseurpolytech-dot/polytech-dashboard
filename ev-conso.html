@@ -75,7 +75,7 @@ footer{margin-top:18px;font-size:12px;color:var(--mut);text-align:center}
 <div class="seg" id="years"></div><div class="seg" id="mode"><button data-m="0" class="on">Polytech gratuit</button><button data-m="1">Polytech à 0,2568 €</button></div></header>
 <div id="status" role="status"></div>
 <section class="top" id="top"></section>
-<label class="drop" id="drop"><div class="ic">+</div><div><b>Ajouter des captures d'écran</b><span id="hint">Lues ici, sur ton appareil : rien n'est ajouté sans ta validation</span></div><input type="file" id="files" accept="image/*" multiple hidden></label>
+<label class="drop" id="drop"><div class="ic">+</div><div><b>Ajouter un export MyBMW (Excel) ou des captures</b><span id="hint">Lues ici, sur ton appareil : rien n'est ajouté sans ta validation</span></div><input type="file" id="files" accept="image/*,.xlsx,.xls" multiple hidden></label>
 <div class="thumbs" id="thumbs"></div>
 <div id="review"></div>
 <h2>Recharges mois par mois</h2><section class="months" id="months"></section>
@@ -112,7 +112,7 @@ function merge(){
   AUTO=EVScan.months(saved.charges);
   // les mois issus des captures : kWh et euros viennent des recharges, les kilometres de la saisie
   for(const [k,a] of Object.entries(AUTO)){ const [y,m]=k.split('-'), key=k+'-I4', old=map.get(key);
-    map.set(key,{v:'I4',y:+y,m:+m-1,f:a.f,p:a.p,k:old?old.k:0,auto:a}) }
+    map.set(key,{v:'I4',y:+y,m:+m-1,f:a.f,p:a.p,k:(old&&old.k)||EVScan.km(saved.odo,k),auto:a}) }
   S=[...map.values()]; abos=saved.abos||[];
   maxF=Math.max(1,...S.map(s=>s.f)); maxP=Math.max(1,...S.map(s=>s.p));
 }
@@ -178,7 +178,7 @@ const say=t=>document.getElementById('status').textContent=t;
 const dlg=document.getElementById('dlg'), form=document.getElementById('form');
 function apply(j){if(j.sp98)for(const [k,v] of Object.entries(j.sp98)){const [y,m]=k.split('-');(SP[y]=SP[y]||Array(12).fill(null))[m-1]=v}
   if(j.sp98&&Object.keys(j.sp98).length)document.getElementById('src').textContent='relevé automatiquement';
-  saved={sessions:j.sessions||{},abos:j.abos||[],charges:j.charges||{},totals:j.totals||{}};merge();render()}
+  saved={sessions:j.sessions||{},abos:j.abos||[],charges:j.charges||{},totals:j.totals||{},odo:j.odo||{}};merge();render()}
 async function api(body){const r=await fetch('/api/ev-data',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
   if(!r.ok)throw new Error(r.status);return r.json()}
 async function save(body){say('Enregistrement…');try{apply(await api(body));say('')}catch(e){say('Non enregistré ('+e.message+'). Recommence dans un instant.')}}
@@ -210,7 +210,21 @@ function editAuto(m){
   form.querySelectorAll('.del').forEach(b=>b.onclick=()=>{const e=a.events[+b.dataset.i];if(confirm('Supprimer la recharge du '+when(e.d)+' ?')){dlg.close();save({action:'charge-del',ids:e.ids})}});
 }
 // ---------- lecture des captures (OCR gratuit, dans le navigateur) ----------
-let worker=null, found={rows:[],totals:{}};
+let worker=null, found={rows:[],totals:{},odo:{}};
+const script=(src,name)=>window[name]?Promise.resolve():new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>{t.remove();ko(new Error('lecteur non chargé'))};document.head.append(t)});
+async function readSheet(files){
+  say('Lecture du fichier…'); await script('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','XLSX');
+  const unread=[];
+  for(const f of files){
+    const wb=XLSX.read(await f.arrayBuffer()), r=EVScan.fromSheet(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:null}));
+    if(!r.rows.length) unread.push(f.name);
+    Object.assign(found.totals,r.totals);
+    for(const [k,v] of Object.entries(r.odo)) found.odo[k]=Math.max(found.odo[k]||0,v);
+    // l'export fait foi face à une lecture d'image de la même recharge
+    for(const row of r.rows){const j=found.rows.findIndex(x=>x.src===row.src&&x.d===row.d); if(j<0)found.rows.push(row); else found.rows[j]=row}
+  }
+  say(unread.length?'Fichier non reconnu : '+unread.join(', '):''); review();
+}
 const lib=()=>window.Tesseract?Promise.resolve():new Promise((ok,ko)=>{const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';t.onload=ok;t.onerror=()=>{t.remove();ko(new Error('lecteur non chargé'))};document.head.append(t)});
 async function prepare(file,scale){
   const img=await createImageBitmap(file), c=document.createElement('canvas'); c.width=img.width*scale; c.height=img.height*scale;
@@ -221,7 +235,7 @@ async function prepare(file,scale){
   x.putImageData(d,0,0); return c;
 }
 let queue=Promise.resolve();
-function scan(files){queue=queue.then(()=>readAll(files)).catch(e=>say('Lecture impossible ('+e.message+').'))}
+function scan(files,reader=readAll){queue=queue.then(()=>reader(files)).catch(e=>say('Lecture impossible ('+e.message+').'))}
 async function readAll(files){
   say('Chargement du lecteur…'); await lib(); worker=worker||await Tesseract.createWorker('eng');
   const unread=[];
@@ -240,17 +254,17 @@ function review(){
   const box=document.getElementById('review'), known=saved.charges||{};
   found.rows.sort((a,b)=>a.d.localeCompare(b.d));
   const fresh=found.rows.filter(r=>r.d.slice(0,7)>='2026-06'), old=found.rows.length-fresh.length;
-  if(!fresh.length&&!Object.keys(found.totals).length){box.innerHTML=old?`<p class="sub">${old} recharge(s) avant juin 2026, déjà comptées.</p>`:'';return}
+  if(!fresh.length&&!Object.keys(found.totals).length&&!Object.keys(found.odo).length){box.innerHTML=old?`<p class="sub">${old} recharge(s) avant juin 2026, déjà comptées.</p>`:'';return}
   box.innerHTML=`<h3>${fresh.length} recharge(s) lue(s)</h3>`+fresh.map((r,i)=>`<div class="row${r.doubt?' doubt':''}"><label><input type="checkbox" data-i="${i}" ${r.doubt?'':'checked'}> ${esc(r.src)} · ${esc(r.place)}${known[r.src+'|'+r.d]?' · déjà enregistrée':''}${r.doubt?'<br><small>À vérifier : '+r.doubt+'</small>':''}</label><input type="datetime-local" data-f="d" data-i="${i}" value="${EVScan.validTime(r.d)?r.d:''}" aria-label="Date"><input type="number" step="0.01" data-f="kwh" data-i="${i}" value="${r.kwh??''}" aria-label="kWh">${r.src==='bmw'?'<span></span>':`<input type="number" step="0.01" data-f="eur" data-i="${i}" value="${r.eur??''}" aria-label="Euros">`}</div>`).join('')+
-   (old?`<p class="sub">${old} recharge(s) avant juin 2026 ignorée(s), déjà comptées.</p>`:'')+'<div class="btns"><button type="button" class="btn" id="rv-no">Annuler</button><button type="button" class="btn main" id="rv-ok">Ajouter à la conso</button></div>';
+   (old?`<p class="sub">${old} recharge(s) avant juin 2026 ignorée(s), déjà comptées.</p>`:'')+Object.entries(found.odo).sort().map(([k,v])=>`<p class="sub">Compteur au dernier branchement de ${M[+k.slice(5)-1].toLowerCase()} ${k.slice(0,4)} : ${n(v)} km</p>`).join('')+'<div class="btns"><button type="button" class="btn" id="rv-no">Annuler</button><button type="button" class="btn main" id="rv-ok">Ajouter à la conso</button></div>';
   box.querySelectorAll('[data-f]').forEach(el=>el.onchange=()=>{const r=fresh[el.dataset.i], f=el.dataset.f; r[f]=f==='d'?el.value:(el.value===''?null:+el.value); box.querySelector(`[type=checkbox][data-i="${el.dataset.i}"]`).checked=true});
-  const done=()=>{found={rows:[],totals:{}};box.innerHTML='';document.getElementById('thumbs').replaceChildren()};
+  const done=()=>{found={rows:[],totals:{},odo:{}};box.innerHTML='';document.getElementById('thumbs').replaceChildren()};
   document.getElementById('rv-no').onclick=done;
   document.getElementById('rv-ok').onclick=async()=>{
     const list=[...box.querySelectorAll('[type=checkbox]:checked')].map(c=>fresh[c.dataset.i]);
     if(list.some(r=>!EVScan.validTime(r.d||'')||r.kwh===null||(r.src!=='bmw'&&r.eur===null))){say('Complète les lignes cochées avant d\'ajouter.');return}
     say('Enregistrement…');
-    try{apply(await api({action:'charges-add',list:list.map(({src,d,kwh,eur,place,pub})=>({src,d,kwh,eur,place,pub})),totals:found.totals}));done();say(list.length+' recharge(s) enregistrée(s).')}
+    try{apply(await api({action:'charges-add',list:list.map(({src,d,kwh,eur,place,pub})=>({src,d,kwh,eur,place,pub})),totals:found.totals,odo:found.odo}));done();say(list.length+' recharge(s) enregistrée(s).')}
     catch(e){say('Non enregistré ('+e.message+'). Recommence dans un instant.')}};
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -270,7 +284,7 @@ function add(list){[...list].filter(f=>f.type.startsWith('image/')).forEach(f=>{
   const d=document.createElement('div'), img=document.createElement('img'), x=document.createElement('button');
   d.className='th'; img.src=URL.createObjectURL(f); img.alt='Capture ajoutée'; x.textContent='×'; x.type='button'; x.title='Retirer';
   x.onclick=e=>{e.stopPropagation();URL.revokeObjectURL(img.src);d.remove()};
-  d.append(img,x); thumbs.append(d)}); const imgs=[...list].filter(f=>f.type.startsWith('image/')); if(imgs.length) scan(imgs)}
+  d.append(img,x); thumbs.append(d)}); const imgs=[...list].filter(f=>f.type.startsWith('image/')); if(imgs.length) scan(imgs); const xls=[...list].filter(f=>/\.xlsx?$/i.test(f.name)); if(xls.length) scan(xls,readSheet)}
 document.getElementById('files').onchange=e=>{add(e.target.files);e.target.value=''};
 ['dragover','dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.toggle('over',t==='dragover');if(t==='drop')add(e.dataTransfer.files)}));
 addEventListener('paste',e=>add(e.clipboardData.files));
