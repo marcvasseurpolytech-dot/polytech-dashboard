@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV Conso</title><style>
+:root{--ink:#10343a;--teal:#0f8a86;--mint:#e8fdf7;--mint2:#c6f5e6;--green:#35d6a0;--amber:#f2a93b;--mut:#5f7d80;--line:#d5ece6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;background:var(--mint);color:var(--ink);font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 28px 40px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.bolt{width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--green);display:grid;place-items:center;font-size:22px}
+h1{font-size:24px;letter-spacing:-.02em}header small{display:block;color:var(--mut);font-size:13px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:999px;font:600 14px inherit;font-family:inherit;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}.sp{flex:1}
+.top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:14px;margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.hero{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lab{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}.hero .lab{color:var(--mint2)}
+.big{font-size:34px;font-weight:750;letter-spacing:-.03em;margin:6px 0 2px}.hero .big{font-size:54px;color:var(--green)}
+.sub{font-size:13px;color:var(--mut)}.hero .sub{color:#b9d6d4}
+h2{font-size:17px;margin:6px 0 12px}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:24px}
+.mo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px}
+.mo.empty{background:transparent;border-style:dashed}
+.mh{display:flex;justify-content:space-between;font-weight:700;font-size:14px}.car{font-size:11px;color:var(--mut);font-weight:600}
+.gauges{display:flex;justify-content:center;gap:18px;margin:10px 0 8px}
+.g{text-align:center}.tube{position:relative;width:34px;height:96px;border:2px solid var(--ink);border-radius:9px;margin:0 auto 5px;overflow:hidden;background:var(--mint)}
+.cap{display:block;width:14px;height:4px;background:var(--ink);border-radius:2px 2px 0 0;margin:6px auto 0}
+.tube canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.g{cursor:pointer}
+.tag{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--mint2);color:#06604a}
+.tag.pay{background:#fdecc8;color:#8a5300}.val{font-size:12px;font-weight:700;margin-top:3px}
+.foot{border-top:1px solid var(--line);padding-top:8px;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:4px}.foot b{color:var(--teal)}.foot b.neg{color:#c0453a}
+.wait{height:164px;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:12px}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.fuel{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:8px}
+.fuel div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut);gap:4px}
+.fuel i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:var(--mint2)}.fuel b{color:var(--ink);font-size:11px}
+.prov{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.prov:last-child{border:0}
+.logo{width:40px;height:40px;border-radius:12px;border:1.5px dashed var(--teal);display:grid;place-items:center;font-weight:800;color:var(--teal)}
+.prov .sp{font-size:14px;font-weight:700}.prov .sp span{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+a{color:var(--teal)}
+.mo{cursor:pointer}#status{font-size:13px;color:#c0453a;margin:-12px 0 14px}#status:empty{display:none}
+dialog{border:0;border-radius:20px;padding:22px;width:min(360px,92vw);margin:auto;color:var(--ink)}dialog::backdrop{background:rgba(16,52,58,.45)}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0}label.f input,label.f select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;font:16px inherit;color:var(--ink);background:#fff}
+.btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:600 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.btn.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.abo{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:6px 0}
+footer{margin-top:18px;font-size:12px;color:var(--mut);text-align:center}
+.drop{display:flex;align-items:center;gap:16px;border:2px dashed var(--teal);border-radius:20px;background:#fff;padding:16px 20px;margin-bottom:22px;cursor:pointer}
+.drop.over{background:var(--mint2)}.drop .ic{width:44px;height:44px;border-radius:14px;background:var(--mint2);display:grid;place-items:center;font-size:24px;flex:none}
+.drop b{display:block;font-size:15px}.drop span{font-size:13px;color:var(--mut)}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin:-10px 0 22px}.thumbs:empty{display:none}
+.th{position:relative;width:96px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;font-size:10px;color:var(--mut)}
+.th img{width:100%;height:120px;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px}
+.th button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer}
+@media(max-width:1000px){.months{grid-template-columns:repeat(4,1fr)}.top{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+ .wrap{padding:16px 14px 30px}header .sp{display:none}.seg{width:100%}.seg button{flex:1;padding:9px 4px}
+ .top{grid-template-columns:repeat(3,1fr);gap:8px}.hero{grid-column:1/-1}.top .card:not(.hero){padding:11px}.top .card:not(.hero) .big{font-size:19px}.top .card:not(.hero) .lab{font-size:10px}.top .card:not(.hero) .sub{display:none}
+ .months{grid-template-columns:1fr;gap:8px}
+ .mo{display:grid;grid-template-columns:70px 1fr;column-gap:10px}.mh{flex-direction:column;justify-content:center}
+ .gauges{flex-direction:column;gap:8px;margin:0}.cap{display:none}
+ .g{display:grid;grid-template-columns:44px 1fr 70px;align-items:center;gap:8px}.tube{width:100%;height:16px;margin:0;border-radius:6px}
+ .val{margin:0;text-align:right}
+ .foot{grid-column:1/-1;margin-top:8px}.wait{height:auto;padding:6px}
+ .two{grid-template-columns:1fr}.fuel{gap:3px}.fuel b{font-size:9px}
+}
+</style></head><body><div class="wrap">
+<header><div class="bolt">⚡</div><div><h1>EV Conso</h1><small>BMW i4 et iX1</small></div><div class="sp"></div>
+<div class="seg" id="years"></div><div class="seg" id="mode"><button data-m="0" class="on">Polytech gratuit</button><button data-m="1">Polytech à 0,2568 €</button></div></header>
+<div id="status" role="status"></div>
+<section class="top" id="top"></section>
+<label class="drop" id="drop"><div class="ic">+</div><div><b>Ajouter des captures d'écran</b><span id="hint">Aperçu seulement : envoie-les aussi à Claude pour le relevé</span></div><input type="file" id="files" accept="image/*" multiple hidden></label>
+<div class="thumbs" id="thumbs"></div>
+<h2>Recharges mois par mois</h2><section class="months" id="months"></section>
+<section class="two">
+<div class="card"><h2>Prix du SP98 (€ par litre)</h2><div class="fuel" id="fuel"></div><p class="sub" style="margin-top:10px">Source : <a href="https://www.insee.fr/fr/statistiques/serie/000442589">INSEE, série 000442589</a>, <span id="src">valeurs au 11/12/2026</span>.</p></div>
+<div class="card"><h2>Prestataires et abonnements</h2>
+<div class="prov"><div class="logo">P</div><div class="sp">Polytech<span>Affiché « Paul Langevin » sur les captures · toujours gratuit</span></div><span class="tag">FREE</span></div>
+<div class="prov"><div class="logo">C</div><div class="sp">Rue Colbert<span>0,17 € le kWh</span></div><span class="tag pay">€</span></div>
+<div class="prov"><div class="logo">E</div><div class="sp">Electra<span>0,29 €/kWh avec l'abonnement · prix mensuel à compléter</span></div><span class="tag pay">€</span></div>
+<div class="prov"><div class="logo">I</div><div class="sp">Ionity<span>Tarif et abonnement à compléter</span></div><span class="tag pay">€</span></div>
+<div class="prov"><div class="logo">A</div><div class="sp">Atlante<span>Tarif à relever sur tes captures</span></div><span class="tag pay">€</span></div>
+<p class="sub" style="margin-top:10px"><b>Pas de doublon :</b> une recharge présente dans l'appli BMW et chez un prestataire (même jour, même heure, quantité proche) compte une seule fois, avec le prix du prestataire.</p>
+<p class="sub" style="margin-top:10px">Les abonnements saisis sont déduits de l'économie.</p><div id="abos"></div><button class="btn" type="button" id="abo-new">+ Abonnement</button></div>
+</section>
+<footer>Touche un mois pour saisir ou corriger · <a href="https://ev-conso-manager.vercel.app">Ancienne version (Excel)</a>, qui ne partage pas ces saisies</footer></div>
+<dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<script>
+const BASE=[{"v": "IX1", "y": 2023, "m": 0, "f": 39.0, "p": 0.0, "k": 204.0}, {"v": "IX1", "y": 2023, "m": 1, "f": 165.0, "p": 0.0, "k": 544.0}, {"v": "IX1", "y": 2023, "m": 2, "f": 184.0, "p": 0.0, "k": 715.0}, {"v": "IX1", "y": 2023, "m": 3, "f": 119.0, "p": 6.97, "k": 655.0}, {"v": "IX1", "y": 2023, "m": 4, "f": 179.0, "p": 0.0, "k": 856.0}, {"v": "IX1", "y": 2023, "m": 5, "f": 199.0, "p": 0.0, "k": 978.0}, {"v": "IX1", "y": 2023, "m": 6, "f": 233.0, "p": 18.94, "k": 1698.0}, {"v": "IX1", "y": 2023, "m": 7, "f": 21.0, "p": 133.0, "k": 3341.0}, {"v": "IX1", "y": 2023, "m": 8, "f": 196.0, "p": 5.0, "k": 1576.0}, {"v": "IX1", "y": 2023, "m": 9, "f": 179.0, "p": 0.0, "k": 1100.0}, {"v": "IX1", "y": 2023, "m": 10, "f": 248.0, "p": 15.0, "k": 1217.0}, {"v": "IX1", "y": 2023, "m": 11, "f": 194.0, "p": 0.0, "k": 592.0}, {"v": "IX1", "y": 2024, "m": 0, "f": 291.0, "p": 0.0, "k": 983.0}, {"v": "IX1", "y": 2024, "m": 1, "f": 178.0, "p": 28.31, "k": 1089.0}, {"v": "IX1", "y": 2024, "m": 2, "f": 249.0, "p": 0.0, "k": 893.0}, {"v": "IX1", "y": 2024, "m": 3, "f": 182.0, "p": 0.0, "k": 1550.0}, {"v": "IX1", "y": 2024, "m": 4, "f": 335.0, "p": 95.0, "k": 1805.0}, {"v": "IX1", "y": 2024, "m": 5, "f": 201.0, "p": 0.0, "k": 1288.0}, {"v": "IX1", "y": 2024, "m": 6, "f": 109.0, "p": 0.0, "k": 1523.0}, {"v": "IX1", "y": 2024, "m": 7, "f": 45.0, "p": 217.0, "k": 2305.0}, {"v": "IX1", "y": 2024, "m": 8, "f": 286.0, "p": 0.0, "k": 1254.0}, {"v": "IX1", "y": 2024, "m": 9, "f": 212.0, "p": 0.0, "k": 2324.0}, {"v": "IX1", "y": 2024, "m": 10, "f": 289.0, "p": 150.5, "k": 2283.0}, {"v": "IX1", "y": 2024, "m": 11, "f": 197.0, "p": 14.57, "k": 1107.0}, {"v": "IX1", "y": 2025, "m": 0, "f": 283.0, "p": 3.5, "k": 914.0}, {"v": "IX1", "y": 2025, "m": 1, "f": 150.0, "p": 0.0, "k": 542.0}, {"v": "IX1", "y": 2025, "m": 2, "f": 232.0, "p": 0.0, "k": 1165.0}, {"v": "IX1", "y": 2025, "m": 3, "f": 180.0, "p": 19.5, "k": 1130.0}, {"v": "IX1", "y": 2025, "m": 4, "f": 189.0, "p": 17.0, "k": 1341.0}, {"v": "IX1", "y": 2025, "m": 5, "f": 174.0, "p": 1.97, "k": 838.0}, {"v": "IX1", "y": 2025, "m": 6, "f": 132.0, "p": 120.4, "k": 1385.0}, {"v": "IX1", "y": 2025, "m": 7, "f": 0.0, "p": 0.0, "k": 1273.0}, {"v": "IX1", "y": 2025, "m": 8, "f": 145.0, "p": 0.0, "k": 515.0}, {"v": "IX1", "y": 2025, "m": 9, "f": 34.0, "p": 65.0, "k": 303.0}, {"v": "IX1", "y": 2025, "m": 10, "f": 163.0, "p": 0.0, "k": 671.0}, {"v": "I4", "y": 2025, "m": 11, "f": 33.0, "p": 3.84, "k": 733.0}, {"v": "I4", "y": 2026, "m": 0, "f": 197.0, "p": 0.0, "k": 857.0}, {"v": "I4", "y": 2026, "m": 1, "f": 142.0, "p": 0.0, "k": 2775.0}, {"v": "I4", "y": 2026, "m": 2, "f": 210.0, "p": 0.0, "k": 912.0}, {"v": "I4", "y": 2026, "m": 3, "f": 94.0, "p": 0.0, "k": 1560.0}, {"v": "I4", "y": 2026, "m": 4, "f": 207.0, "p": 155.0, "k": 1042.0}], SP={"2023": [1.94, 1.98, 1.98, 2.0, 1.93, 1.94, 1.91, 1.99, 2.02, 1.94, 1.91, 1.87], "2024": [1.87, 1.92, 1.94, 1.99, 1.97, 1.92, 1.92, 1.88, 1.8, 1.82, 1.82, 1.83], "2025": [1.87, 1.87, 1.81, 1.79, 1.77, 1.79, 1.78, 1.78, 1.79, 1.78, 1.8, 1.76], "2026": [1.78, 1.81, 1.98, 2.09, 2.13, 2.03, 2.05, 2.1, 2.24, 2.25, 2.1, null]};
+let S=BASE.slice(), abos=[], saved={sessions:{},abos:[]};
+const M=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+let maxF=1, maxP=1;
+let year=new Date().getFullYear(), mode=0;
+const ym=(y,m)=>y+'-'+String(m+1).padStart(2,'0');
+const aboMonth=(y,m)=>{const k=ym(y,m);return abos.filter(a=>a.from<=k&&(!a.to||a.to>=k)).reduce((t,a)=>t+a.price,0)};
+const now=new Date(), nowKey=ym(now.getFullYear(),now.getMonth());
+// total des abonnements sur une annee, jusqu'au mois en cours
+const aboYear=y=>M.reduce((t,_,m)=>t+(ym(y,m)<=nowKey?aboMonth(y,m):0),0);
+const YEARS=()=>{const a=[];for(let y=2023;y<=now.getFullYear();y++)a.push(y);return a};
+function merge(){
+  const map=new Map(BASE.map(s=>[ym(s.y,s.m)+'-'+s.v,s]));
+  for(const [k,v] of Object.entries(saved.sessions||{})){ if(!v){map.delete(k);continue} const [y,m,car]=k.split('-'); map.set(k,{v:car,y:+y,m:+m-1,...v}) }
+  S=[...map.values()]; abos=saved.abos||[];
+  maxF=Math.max(1,...S.map(s=>s.f)); maxP=Math.max(1,...S.map(s=>s.p));
+}
+const n=(x,d=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:true});
+const price=(y,m)=>{for(;y>=2023;y--,m=11){for(;m>=0;m--){if(SP[y]&&SP[y][m])return SP[y][m]}}return 0};
+const calc=s=>{const eq=s.k*6.5/100*price(s.y,s.m), cost=s.p+mode*s.f*0.2568; return {eq,cost,eco:eq-cost}};
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+function render(){
+  const a=S.filter(s=>s.y===year), eco=sum(a,s=>calc(s).eco)-aboYear(year), all=sum(S,s=>calc(s).eco)-YEARS().reduce((t,y)=>t+aboYear(y),0);
+  document.getElementById('years').innerHTML=YEARS().map(y=>`<button class="${y===year?'on':''}" data-y="${y}">${y}</button>`).join('');
+  document.getElementById('top').innerHTML=`<div class="card hero"><div class="lab">Économie ${year} face au SP98</div><div class="big">${n(eco)} €</div><div class="sub">${n(all)} € depuis 2023 · ${mode?'kWh Polytech comptés au tarif':'kWh Polytech comptés à 0 €'}</div></div>`+
+   [['Rechargé gratuit',n(sum(a,s=>s.f))+' kWh','à Polytech'],['Payé ailleurs',n(sum(a,s=>s.p))+' €','+ '+n(aboYear(year),2)+' € d\'abonnements'],['Parcouru',n(sum(a,s=>s.k))+' km',new Set(a.map(s=>s.m)).size+' mois saisis']].map(([l,v,s])=>`<div class="card"><div class="lab">${l}</div><div class="big">${v}</div><div class="sub">${s}</div></div>`).join('');
+  document.getElementById('months').innerHTML=M.map((name,m)=>{
+    const l=a.filter(x=>x.m===m);
+    if(!l.length) return `<div class="mo empty" data-mo="${m}"><div class="mh">${name}</div><div class="wait">Touche pour saisir</div></div>`;
+    const s={v:l.map(x=>x.v==='I4'?'i4':'iX1').join(' + '),f:sum(l,x=>x.f),p:sum(l,x=>x.p),k:sum(l,x=>x.k)};
+    const eco=sum(l,x=>calc(x).eco)-aboMonth(year,m), gauge=(cls,pc,tag,val)=>`<div class="g"><span class="tag ${cls}">${tag}</span><i class="cap"></i><div class="tube"><canvas data-p="${pc}" data-c="${cls}"></canvas></div><div class="val">${val}</div></div>`;
+    return `<div class="mo" data-mo="${m}"><div class="mh">${name}<span class="car">${s.v}</span></div><div class="gauges">${gauge('',s.f/maxF*100,'FREE',n(s.f)+' kWh')}${gauge('pay',s.p/maxP*100,'€',n(s.p,s.p%1?2:0)+' €')}</div><div class="foot"><span>${n(s.k)} km</span><b class="${eco<0?'neg':''}">${eco<0?'−':'+'}${n(Math.abs(eco))} €</b></div></div>`}).join('');
+  document.getElementById('fuel').innerHTML=(SP[year]||Array(12).fill(null)).map((p,m)=>`<div><b>${p?n(p,2):'à venir'}</b><i style="height:${p?(p-1.5)/0.8*100:2}px"></i>${['Janv','Févr','Mars','Avr','Mai','Juin','Juil','Août','Sept','Oct','Nov','Déc'][m]}</div>`).join('');
+  document.getElementById('abos').replaceChildren(...abos.map(x=>{const d=document.createElement('div');d.className='abo';
+    const t=document.createElement('span');t.textContent=`${x.name} · ${n(x.price,2)} € par mois · depuis ${x.from}${x.to?' jusqu\'à '+x.to:''}`;
+    const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Retirer';b.onclick=()=>{if(confirm('Retirer cet abonnement ?'))save({action:'abo-del',id:x.id})};d.append(t,b);return d}));
+  initLiquid();
+}
+// liquide : niveau qui monte, surface qui bascule comme un ressort amorti, vagues qui se calment
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let bottles=[], raf=0;
+function initLiquid(){
+  bottles=[...document.querySelectorAll('.tube canvas')].map((c,i)=>({c,p:c.dataset.p/100,pay:c.dataset.c==='pay',lvl:calm?c.dataset.p/100:0,tilt:0,vel:(i%2?-1:1)*2.4,amp:calm?0:1,ph:i*1.3}));
+  bottles.forEach(b=>{const t=b.c.closest('.g');const go=()=>shake(b.c.closest('.mo'));t.onpointerenter=go;t.onclick=go});
+  if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
+}
+function shake(mo){if(calm)return;bottles.filter(b=>mo.contains(b.c)).forEach((b,i)=>{b.vel+=(i%2?-1:1)*3.2;b.amp=1})}
+let last=0;
+function tick(now){
+  const dt=Math.min((now-last)/1000,.033); last=now;
+  bottles.forEach(b=>{
+    b.lvl+=(b.p-b.lvl)*Math.min(1,dt*3);
+    b.vel+=(-60*b.tilt-2.2*b.vel)*dt; b.tilt+=b.vel*dt;
+    b.amp*=Math.pow(.35,dt); b.ph+=dt*(3+9*b.amp);
+    draw(b);
+  });
+  raf=requestAnimationFrame(tick);
+}
+function draw(b){
+  const c=b.c,w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1; if(!w)return;
+  if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+  const x=c.getContext('2d'); x.setTransform(r,0,0,r,0,0); x.clearRect(0,0,w,h);
+  if(b.p<=0)return;
+  const flat=w>h, across=flat?h:w, along=flat?w:h, base=b.lvl*along;
+  const room=Math.min(base,along-base), wave=Math.min((calm?0:.8)+b.amp*5,room), slope=Math.max(-.35,Math.min(.35,b.tilt))*Math.min(1,room/8);
+  const layer=(shift,color)=>{x.beginPath();x.fillStyle=color;
+    for(let i=0;i<=24;i++){const u=i/24*across, d=base+(u-across/2)*slope+Math.sin(u/across*6.28+b.ph+shift)*wave;
+      const px=flat?d:u, py=flat?u:h-d; i?x.lineTo(px,py):x.moveTo(px,py)}
+    if(flat){x.lineTo(0,h);x.lineTo(0,0)}else{x.lineTo(w,h);x.lineTo(0,h)} x.fill()};
+  layer(2.4,b.pay?'#f8d08a':'#9aeccf'); layer(0,b.pay?'rgba(242,169,59,.93)':'rgba(53,214,160,.93)');
+  if(b.amp>.12){x.fillStyle='rgba(255,255,255,.75)';for(let k=0;k<3;k++){const t=(b.ph*.11+k*.33)%1, d=t*base*.85+2, u=across*(.25+.25*k)+Math.sin(b.ph+k)*2;
+    x.beginPath();x.arc(flat?d:u,flat?u:h-d,1.3,0,6.29);x.fill()}}
+}
+const say=t=>document.getElementById('status').textContent=t;
+const dlg=document.getElementById('dlg'), form=document.getElementById('form');
+function apply(j){if(j.sp98)for(const [k,v] of Object.entries(j.sp98)){const [y,m]=k.split('-');(SP[y]=SP[y]||Array(12).fill(null))[m-1]=v}
+  if(j.sp98&&Object.keys(j.sp98).length)document.getElementById('src').textContent='relevé automatiquement';
+  saved={sessions:j.sessions||{},abos:j.abos||[]};merge();render()}
+async function api(body){const r=await fetch('/api/ev-data',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);return r.json()}
+async function save(body){say('Enregistrement…');try{apply(await api(body));say('')}catch(e){say('Non enregistré ('+e.message+'). Recommence dans un instant.')}}
+const field=(label,name,attrs)=>`<label class="f">${label}<input name="${name}" ${attrs}></label>`;
+const number='type="number" min="0" step="0.01" inputmode="decimal" required';
+function open(html,onSave){form.innerHTML=html;form.onsubmit=e=>{const a=e.submitter&&e.submitter.value;if(a&&a!=='no')onSave(a,Object.fromEntries(new FormData(form)))};dlg.showModal()}
+const actions=extra=>`<div class="btns">${extra||''}<button class="btn" value="no" formnovalidate>Annuler</button><button class="btn main" value="ok">Enregistrer</button></div>`;
+function editMonth(m){
+  const car=(S.find(s=>s.y===year&&s.m===m)||{v:'I4'}).v;
+  open(`<h2>${M[m]} ${year}</h2><label class="f">Voiture<select name="v"><option value="I4">i4</option><option value="IX1">iX1</option></select></label>`+
+    field('kWh gratuits à Polytech (Paul Langevin)','f',number)+field('Payé ailleurs, en €','p',number)+field('Kilomètres du mois','k',number)+actions('<button class="btn" value="del" formnovalidate>Effacer</button>'),
+    (a,d)=>{const key=ym(year,m)+'-'+d.v;
+      if(a==='del'){if(confirm('Effacer la saisie de '+M[m]+' '+year+' ?'))save({action:'session',key,value:null})}
+      else save({action:'session',key,value:{f:+d.f,p:+d.p,k:+d.k}})});
+  const sel=form.elements.v, fill=()=>{const s=S.find(x=>x.y===year&&x.m===m&&x.v===sel.value);['f','p','k'].forEach(n=>form.elements[n].value=s?s[n]:'')};
+  sel.value=car;sel.onchange=fill;fill();
+}
+function editAbo(){
+  open('<h2>Abonnement</h2>'+field('Prestataire','name','required maxlength="40" placeholder="Electra, Ionity…"')+field('Prix par mois, en €','price',number)+field('Premier mois','from','type="month" required placeholder="2026-06"')+field('Dernier mois (si arrêté)','to','type="month" placeholder="2026-09"')+actions(),
+    (a,d)=>save({action:'abo-add',value:{name:d.name,price:+d.price,from:d.from,to:d.to}}));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');
+  if(!b){const mo=e.target.closest('.mo');if(mo&&!e.target.closest('.g'))editMonth(+mo.dataset.mo);return}
+  if(b.id==='abo-new')return editAbo();
+  if(!b.closest('.seg'))return;
+  if(b.dataset.y)year=+b.dataset.y;else{mode=+b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b))}render()});
+merge();render();
+api().then(apply).catch(()=>say('Données enregistrées indisponibles : seules les données jusqu\'à mai 2026 sont affichées.'));
+const drop=document.getElementById('drop'), thumbs=document.getElementById('thumbs');
+function add(list){[...list].filter(f=>f.type.startsWith('image/')).forEach(f=>{
+  const d=document.createElement('div'), img=document.createElement('img'), x=document.createElement('button');
+  d.className='th'; img.src=URL.createObjectURL(f); img.alt='Capture ajoutée'; x.textContent='×'; x.type='button'; x.title='Retirer';
+  x.onclick=e=>{e.stopPropagation();URL.revokeObjectURL(img.src);d.remove()};
+  d.append(img,x,'Aperçu'); thumbs.append(d)})}
+document.getElementById('files').onchange=e=>{add(e.target.files);e.target.value=''};
+['dragover','dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.toggle('over',t==='dragover');if(t==='drop')add(e.dataTransfer.files)}));
+addEventListener('paste',e=>add(e.clipboardData.files));
+</script></body></html>
