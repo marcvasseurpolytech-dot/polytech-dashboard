@@ -30,6 +30,7 @@ async function insee() {
   } catch (e) { return {}; }
 }
 const num = (x) => typeof x === "number" && Number.isFinite(x) && x >= 0 && x < 100000;
+const stamp = (s) => typeof s === "string" && /^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d$/.test(s);
 const month = (s) => typeof s === "string" && /^20\d{2}-(0[1-9]|1[0-2])$/.test(s);
 function apply(data, body) {
   if (body.action === "session") {
@@ -37,6 +38,25 @@ function apply(data, body) {
     if (!/^20\d{2}-(0[1-9]|1[0-2])-(I4|IX1)$/.test(body.key)) return false;
     if (v !== null && !(v && num(v.f) && num(v.p) && num(v.k))) return false;
     data.sessions[body.key] = v === null ? null : { f: v.f, p: v.p, k: v.k };
+    return true;
+  }
+  if (body.action === "charges-add") {
+    const list = body.list, totals = body.totals || {};
+    if (!Array.isArray(list) || list.length > 200) return false;
+    data.charges = data.charges || {}; data.totals = data.totals || {};
+    for (const c of list) {
+      if (!c || !/^(bmw|electra|atlante|lidl)$/.test(c.src) || !stamp(c.d) || !num(c.kwh) || !(c.eur === null || num(c.eur))) return false;
+      const id = c.src + "|" + c.d, old = data.charges[id] || {};
+      data.charges[id] = { src: c.src, d: c.d, kwh: c.kwh, eur: c.eur, place: String(c.place || "").slice(0, 80), pub: !!c.pub, man: old.man ?? null };
+    }
+    for (const [k, v] of Object.entries(totals)) if (month(k) && num(v)) data.totals[k] = v;
+    return Object.keys(data.charges).length <= 5000;
+  }
+  if (body.action === "charge-set" || body.action === "charge-del") {
+    const ids = Array.isArray(body.ids) ? body.ids.filter((i) => data.charges && data.charges[i]) : [];
+    if (!ids.length) return false;
+    if (body.action === "charge-del") ids.forEach((i) => delete data.charges[i]);
+    else { if (!(body.eur === null || num(body.eur))) return false; data.charges[ids[0]].man = body.eur; }
     return true;
   }
   if (body.action === "abo-add") {

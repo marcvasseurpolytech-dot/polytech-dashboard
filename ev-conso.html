@@ -63,13 +63,21 @@ footer{margin-top:18px;font-size:12px;color:var(--mut);text-align:center}
  .foot{grid-column:1/-1;margin-top:8px}.wait{height:auto;padding:6px}
  .two{grid-template-columns:1fr}.fuel{gap:3px}.fuel b{font-size:9px}
 }
+.warn{font-size:11.5px;color:#9a5b00;background:#fdf0d5;border-radius:8px;padding:3px 7px;margin-top:6px}
+#review:not(:empty){background:#fff;border-radius:18px;padding:16px;margin-top:12px}
+#review .row{display:grid;grid-template-columns:minmax(0,1fr) 190px 90px 90px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #d8eee8;font-size:13px}
+#review .row.doubt{background:#fdf0d5}
+.list{max-height:45vh;overflow:auto;margin:10px 0}.list .row{display:grid;grid-template-columns:minmax(0,1fr) 84px 34px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #d8eee8;font-size:13px}
+.list input,#review input[type=number],#review input[type=datetime-local]{width:100%;box-sizing:border-box;font:inherit}
+@media(max-width:640px){#review .row{grid-template-columns:1fr 1fr 1fr}#review .row label{grid-column:1/-1}}
 </style></head><body><div class="wrap">
 <header><div class="bolt">⚡</div><div><h1>EV Conso</h1><small>BMW i4 et iX1</small></div><div class="sp"></div>
 <div class="seg" id="years"></div><div class="seg" id="mode"><button data-m="0" class="on">Polytech gratuit</button><button data-m="1">Polytech à 0,2568 €</button></div></header>
 <div id="status" role="status"></div>
 <section class="top" id="top"></section>
-<label class="drop" id="drop"><div class="ic">+</div><div><b>Ajouter des captures d'écran</b><span id="hint">Aperçu seulement : envoie-les aussi à Claude pour le relevé</span></div><input type="file" id="files" accept="image/*" multiple hidden></label>
+<label class="drop" id="drop"><div class="ic">+</div><div><b>Ajouter des captures d'écran</b><span id="hint">Lues ici, sur ton appareil : rien n'est ajouté sans ta validation</span></div><input type="file" id="files" accept="image/*" multiple hidden></label>
 <div class="thumbs" id="thumbs"></div>
+<div id="review"></div>
 <h2>Recharges mois par mois</h2><section class="months" id="months"></section>
 <section class="two">
 <div class="card"><h2>Prix du SP98 (€ par litre)</h2><div class="fuel" id="fuel"></div><p class="sub" style="margin-top:10px">Source : <a href="https://www.insee.fr/fr/statistiques/serie/000442589">INSEE, série 000442589</a>, <span id="src">valeurs au 11/12/2026</span>.</p></div>
@@ -85,9 +93,10 @@ footer{margin-top:18px;font-size:12px;color:var(--mut);text-align:center}
 </section>
 <footer>Touche un mois pour saisir ou corriger · <a href="https://ev-conso-manager.vercel.app">Ancienne version (Excel)</a>, qui ne partage pas ces saisies</footer></div>
 <dialog id="dlg"><form method="dialog" id="form"></form></dialog>
+<script src="ev-scan.js"></script>
 <script>
 const BASE=[{"v": "IX1", "y": 2023, "m": 0, "f": 39.0, "p": 0.0, "k": 204.0}, {"v": "IX1", "y": 2023, "m": 1, "f": 165.0, "p": 0.0, "k": 544.0}, {"v": "IX1", "y": 2023, "m": 2, "f": 184.0, "p": 0.0, "k": 715.0}, {"v": "IX1", "y": 2023, "m": 3, "f": 119.0, "p": 6.97, "k": 655.0}, {"v": "IX1", "y": 2023, "m": 4, "f": 179.0, "p": 0.0, "k": 856.0}, {"v": "IX1", "y": 2023, "m": 5, "f": 199.0, "p": 0.0, "k": 978.0}, {"v": "IX1", "y": 2023, "m": 6, "f": 233.0, "p": 18.94, "k": 1698.0}, {"v": "IX1", "y": 2023, "m": 7, "f": 21.0, "p": 133.0, "k": 3341.0}, {"v": "IX1", "y": 2023, "m": 8, "f": 196.0, "p": 5.0, "k": 1576.0}, {"v": "IX1", "y": 2023, "m": 9, "f": 179.0, "p": 0.0, "k": 1100.0}, {"v": "IX1", "y": 2023, "m": 10, "f": 248.0, "p": 15.0, "k": 1217.0}, {"v": "IX1", "y": 2023, "m": 11, "f": 194.0, "p": 0.0, "k": 592.0}, {"v": "IX1", "y": 2024, "m": 0, "f": 291.0, "p": 0.0, "k": 983.0}, {"v": "IX1", "y": 2024, "m": 1, "f": 178.0, "p": 28.31, "k": 1089.0}, {"v": "IX1", "y": 2024, "m": 2, "f": 249.0, "p": 0.0, "k": 893.0}, {"v": "IX1", "y": 2024, "m": 3, "f": 182.0, "p": 0.0, "k": 1550.0}, {"v": "IX1", "y": 2024, "m": 4, "f": 335.0, "p": 95.0, "k": 1805.0}, {"v": "IX1", "y": 2024, "m": 5, "f": 201.0, "p": 0.0, "k": 1288.0}, {"v": "IX1", "y": 2024, "m": 6, "f": 109.0, "p": 0.0, "k": 1523.0}, {"v": "IX1", "y": 2024, "m": 7, "f": 45.0, "p": 217.0, "k": 2305.0}, {"v": "IX1", "y": 2024, "m": 8, "f": 286.0, "p": 0.0, "k": 1254.0}, {"v": "IX1", "y": 2024, "m": 9, "f": 212.0, "p": 0.0, "k": 2324.0}, {"v": "IX1", "y": 2024, "m": 10, "f": 289.0, "p": 150.5, "k": 2283.0}, {"v": "IX1", "y": 2024, "m": 11, "f": 197.0, "p": 14.57, "k": 1107.0}, {"v": "IX1", "y": 2025, "m": 0, "f": 283.0, "p": 3.5, "k": 914.0}, {"v": "IX1", "y": 2025, "m": 1, "f": 150.0, "p": 0.0, "k": 542.0}, {"v": "IX1", "y": 2025, "m": 2, "f": 232.0, "p": 0.0, "k": 1165.0}, {"v": "IX1", "y": 2025, "m": 3, "f": 180.0, "p": 19.5, "k": 1130.0}, {"v": "IX1", "y": 2025, "m": 4, "f": 189.0, "p": 17.0, "k": 1341.0}, {"v": "IX1", "y": 2025, "m": 5, "f": 174.0, "p": 1.97, "k": 838.0}, {"v": "IX1", "y": 2025, "m": 6, "f": 132.0, "p": 120.4, "k": 1385.0}, {"v": "IX1", "y": 2025, "m": 7, "f": 0.0, "p": 0.0, "k": 1273.0}, {"v": "IX1", "y": 2025, "m": 8, "f": 145.0, "p": 0.0, "k": 515.0}, {"v": "IX1", "y": 2025, "m": 9, "f": 34.0, "p": 65.0, "k": 303.0}, {"v": "IX1", "y": 2025, "m": 10, "f": 163.0, "p": 0.0, "k": 671.0}, {"v": "I4", "y": 2025, "m": 11, "f": 33.0, "p": 3.84, "k": 733.0}, {"v": "I4", "y": 2026, "m": 0, "f": 197.0, "p": 0.0, "k": 857.0}, {"v": "I4", "y": 2026, "m": 1, "f": 142.0, "p": 0.0, "k": 2775.0}, {"v": "I4", "y": 2026, "m": 2, "f": 210.0, "p": 0.0, "k": 912.0}, {"v": "I4", "y": 2026, "m": 3, "f": 94.0, "p": 0.0, "k": 1560.0}, {"v": "I4", "y": 2026, "m": 4, "f": 207.0, "p": 155.0, "k": 1042.0}], SP={"2023": [1.94, 1.98, 1.98, 2.0, 1.93, 1.94, 1.91, 1.99, 2.02, 1.94, 1.91, 1.87], "2024": [1.87, 1.92, 1.94, 1.99, 1.97, 1.92, 1.92, 1.88, 1.8, 1.82, 1.82, 1.83], "2025": [1.87, 1.87, 1.81, 1.79, 1.77, 1.79, 1.78, 1.78, 1.79, 1.78, 1.8, 1.76], "2026": [1.78, 1.81, 1.98, 2.09, 2.13, 2.03, 2.05, 2.1, 2.24, 2.25, 2.1, null]};
-let S=BASE.slice(), abos=[], saved={sessions:{},abos:[]};
+let S=BASE.slice(), abos=[], saved={sessions:{},abos:[]}, AUTO={};
 const M=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 let maxF=1, maxP=1;
 let year=new Date().getFullYear(), mode=0;
@@ -100,24 +109,30 @@ const YEARS=()=>{const a=[];for(let y=2023;y<=now.getFullYear();y++)a.push(y);re
 function merge(){
   const map=new Map(BASE.map(s=>[ym(s.y,s.m)+'-'+s.v,s]));
   for(const [k,v] of Object.entries(saved.sessions||{})){ if(!v){map.delete(k);continue} const [y,m,car]=k.split('-'); map.set(k,{v:car,y:+y,m:+m-1,...v}) }
+  AUTO=EVScan.months(saved.charges);
+  // les mois issus des captures : kWh et euros viennent des recharges, les kilometres de la saisie
+  for(const [k,a] of Object.entries(AUTO)){ const [y,m]=k.split('-'), key=k+'-I4', old=map.get(key);
+    map.set(key,{v:'I4',y:+y,m:+m-1,f:a.f,p:a.p,k:old?old.k:0,auto:a}) }
   S=[...map.values()]; abos=saved.abos||[];
   maxF=Math.max(1,...S.map(s=>s.f)); maxP=Math.max(1,...S.map(s=>s.p));
 }
 const n=(x,d=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:true});
 const price=(y,m)=>{for(;y>=2023;y--,m=11){for(;m>=0;m--){if(SP[y]&&SP[y][m])return SP[y][m]}}return 0};
-const calc=s=>{const eq=s.k*6.5/100*price(s.y,s.m), cost=s.p+mode*s.f*0.2568; return {eq,cost,eco:eq-cost}};
+const calc=s=>{if(s.auto&&!s.k)return {eq:0,cost:0,eco:0};const eq=s.k*6.5/100*price(s.y,s.m), cost=s.p+mode*s.f*0.2568; return {eq,cost,eco:eq-cost}};
 const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
 function render(){
   const a=S.filter(s=>s.y===year), eco=sum(a,s=>calc(s).eco)-aboYear(year), all=sum(S,s=>calc(s).eco)-YEARS().reduce((t,y)=>t+aboYear(y),0);
   document.getElementById('years').innerHTML=YEARS().map(y=>`<button class="${y===year?'on':''}" data-y="${y}">${y}</button>`).join('');
   document.getElementById('top').innerHTML=`<div class="card hero"><div class="lab">Économie ${year} face au SP98</div><div class="big">${n(eco)} €</div><div class="sub">${n(all)} € depuis 2023 · ${mode?'kWh Polytech comptés au tarif':'kWh Polytech comptés à 0 €'}</div></div>`+
-   [['Rechargé gratuit',n(sum(a,s=>s.f))+' kWh','à Polytech'],['Payé ailleurs',n(sum(a,s=>s.p))+' €','+ '+n(aboYear(year),2)+' € d\'abonnements'],['Parcouru',n(sum(a,s=>s.k))+' km',new Set(a.map(s=>s.m)).size+' mois saisis']].map(([l,v,s])=>`<div class="card"><div class="lab">${l}</div><div class="big">${v}</div><div class="sub">${s}</div></div>`).join('');
+   [['Rechargé gratuit',n(sum(a,s=>s.f))+' kWh','Polytech et bornes gratuites'],['Payé ailleurs',n(sum(a,s=>s.p))+' €','+ '+n(aboYear(year),2)+' € d\'abonnements'],['Parcouru',n(sum(a,s=>s.k))+' km',new Set(a.map(s=>s.m)).size+' mois saisis'+(a.some(s=>s.auto&&!s.k)?' · km manquants : '+a.filter(s=>s.auto&&!s.k).length+' mois hors économie':'')]].map(([l,v,s])=>`<div class="card"><div class="lab">${l}</div><div class="big">${v}</div><div class="sub">${s}</div></div>`).join('');
   document.getElementById('months').innerHTML=M.map((name,m)=>{
     const l=a.filter(x=>x.m===m);
     if(!l.length) return `<div class="mo empty" data-mo="${m}"><div class="mh">${name}</div><div class="wait">Touche pour saisir</div></div>`;
     const s={v:l.map(x=>x.v==='I4'?'i4':'iX1').join(' + '),f:sum(l,x=>x.f),p:sum(l,x=>x.p),k:sum(l,x=>x.k)};
+    const au=(l.find(x=>x.auto)||{}).auto, tot=au&&(saved.totals||{})[ym(year,m)], miss=tot?Math.round(tot-au.bmw):0, noKm=au&&!s.k;
+    const notes=(au&&au.u?`<div class="warn">${n(au.u)} kWh sans prix</div>`:'')+(miss>5?`<div class="warn">Incomplet : ${n(au.bmw)} kWh lus sur ${n(tot)}</div>`:'');
     const eco=sum(l,x=>calc(x).eco)-aboMonth(year,m), gauge=(cls,pc,tag,val)=>`<div class="g"><span class="tag ${cls}">${tag}</span><i class="cap"></i><div class="tube"><canvas data-p="${pc}" data-c="${cls}"></canvas></div><div class="val">${val}</div></div>`;
-    return `<div class="mo" data-mo="${m}"><div class="mh">${name}<span class="car">${s.v}</span></div><div class="gauges">${gauge('',s.f/maxF*100,'FREE',n(s.f)+' kWh')}${gauge('pay',s.p/maxP*100,'€',n(s.p,s.p%1?2:0)+' €')}</div><div class="foot"><span>${n(s.k)} km</span><b class="${eco<0?'neg':''}">${eco<0?'−':'+'}${n(Math.abs(eco))} €</b></div></div>`}).join('');
+    return `<div class="mo" data-mo="${m}"><div class="mh">${name}<span class="car">${s.v}</span></div><div class="gauges">${gauge('',s.f/maxF*100,'FREE',n(s.f)+' kWh')}${gauge('pay',s.p/maxP*100,'€',n(s.p,s.p%1?2:0)+' €')}</div>${notes}<div class="foot"><span>${noKm?'km à saisir':n(s.k)+' km'}</span><b class="${eco<0&&!noKm?'neg':''}">${noKm?'':(eco<0?'−':'+')+n(Math.abs(eco))+' €'}</b></div></div>`}).join('');
   document.getElementById('fuel').innerHTML=(SP[year]||Array(12).fill(null)).map((p,m)=>`<div><b>${p?n(p,2):'à venir'}</b><i style="height:${p?(p-1.5)/0.8*100:2}px"></i>${['Janv','Févr','Mars','Avr','Mai','Juin','Juil','Août','Sept','Oct','Nov','Déc'][m]}</div>`).join('');
   document.getElementById('abos').replaceChildren(...abos.map(x=>{const d=document.createElement('div');d.className='abo';
     const t=document.createElement('span');t.textContent=`${x.name} · ${n(x.price,2)} € par mois · depuis ${x.from}${x.to?' jusqu\'à '+x.to:''}`;
@@ -163,7 +178,7 @@ const say=t=>document.getElementById('status').textContent=t;
 const dlg=document.getElementById('dlg'), form=document.getElementById('form');
 function apply(j){if(j.sp98)for(const [k,v] of Object.entries(j.sp98)){const [y,m]=k.split('-');(SP[y]=SP[y]||Array(12).fill(null))[m-1]=v}
   if(j.sp98&&Object.keys(j.sp98).length)document.getElementById('src').textContent='relevé automatiquement';
-  saved={sessions:j.sessions||{},abos:j.abos||[]};merge();render()}
+  saved={sessions:j.sessions||{},abos:j.abos||[],charges:j.charges||{},totals:j.totals||{}};merge();render()}
 async function api(body){const r=await fetch('/api/ev-data',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
   if(!r.ok)throw new Error(r.status);return r.json()}
 async function save(body){say('Enregistrement…');try{apply(await api(body));say('')}catch(e){say('Non enregistré ('+e.message+'). Recommence dans un instant.')}}
@@ -172,6 +187,7 @@ const number='type="number" min="0" step="0.01" inputmode="decimal" required';
 function open(html,onSave){form.innerHTML=html;form.onsubmit=e=>{const a=e.submitter&&e.submitter.value;if(a&&a!=='no')onSave(a,Object.fromEntries(new FormData(form)))};dlg.showModal()}
 const actions=extra=>`<div class="btns">${extra||''}<button class="btn" value="no" formnovalidate>Annuler</button><button class="btn main" value="ok">Enregistrer</button></div>`;
 function editMonth(m){
+  if(AUTO[ym(year,m)]) return editAuto(m);
   const car=(S.find(s=>s.y===year&&s.m===m)||{v:'I4'}).v;
   open(`<h2>${M[m]} ${year}</h2><label class="f">Voiture<select name="v"><option value="I4">i4</option><option value="IX1">iX1</option></select></label>`+
     field('kWh gratuits à Polytech (Paul Langevin)','f',number)+field('Payé ailleurs, en €','p',number)+field('Kilomètres du mois','k',number)+actions('<button class="btn" value="del" formnovalidate>Effacer</button>'),
@@ -180,6 +196,63 @@ function editMonth(m){
       else save({action:'session',key,value:{f:+d.f,p:+d.p,k:+d.k}})});
   const sel=form.elements.v, fill=()=>{const s=S.find(x=>x.y===year&&x.m===m&&x.v===sel.value);['f','p','k'].forEach(n=>form.elements[n].value=s?s[n]:'')};
   sel.value=car;sel.onchange=fill;fill();
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const when=d=>`${d.slice(8,10)}/${d.slice(5,7)} ${d.slice(11,16)}`;
+function editAuto(m){
+  const a=AUTO[ym(year,m)], key=ym(year,m)+'-I4', cur=S.find(x=>x.y===year&&x.m===m&&x.v==='I4');
+  open(`<h2>${M[m]} ${year}</h2>`+field('Kilomètres du mois','k',number)+
+    `<div class="list">${a.events.map((e,i)=>`<div class="row"><span>${when(e.d)} · ${esc(e.place)}<br><small>${n(e.kwh,e.kwh%1?2:0)} kWh</small></span><input name="e${i}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="prix ?" value="${e.cost??''}" aria-label="Prix en euros"><button type="button" class="btn del" data-i="${i}" title="Supprimer">×</button></div>`).join('')}</div>`+actions(),
+    async(x,d)=>{
+      for(let i=0;i<a.events.length;i++){const e=a.events[i], v=d['e'+i]===''?null:+d['e'+i]; if(v!==e.cost) await save({action:'charge-set',ids:e.ids,eur:v})}
+      if(+d.k!==(cur?cur.k:0)) await save({action:'session',key,value:{f:a.f,p:a.p,k:+d.k}})});
+  form.elements.k.value=cur&&cur.k?cur.k:''; form.elements.k.required=false;
+  form.querySelectorAll('.del').forEach(b=>b.onclick=()=>{const e=a.events[+b.dataset.i];if(confirm('Supprimer la recharge du '+when(e.d)+' ?')){dlg.close();save({action:'charge-del',ids:e.ids})}});
+}
+// ---------- lecture des captures (OCR gratuit, dans le navigateur) ----------
+let worker=null, found={rows:[],totals:{}};
+const lib=()=>window.Tesseract?Promise.resolve():new Promise((ok,ko)=>{const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';t.onload=ok;t.onerror=()=>{t.remove();ko(new Error('lecteur non chargé'))};document.head.append(t)});
+async function prepare(file,scale){
+  const img=await createImageBitmap(file), c=document.createElement('canvas'); c.width=img.width*scale; c.height=img.height*scale;
+  const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(img,0,0,c.width,c.height);
+  const d=x.getImageData(0,0,c.width,c.height), p=d.data; let t=0;
+  for(let i=0;i<p.length;i+=4){const g=(p[i]*299+p[i+1]*587+p[i+2]*114)/1000; p[i]=p[i+1]=p[i+2]=g; t+=g}
+  if(t/(p.length/4)<128) for(let i=0;i<p.length;i+=4) p[i]=p[i+1]=p[i+2]=255-p[i];
+  x.putImageData(d,0,0); return c;
+}
+let queue=Promise.resolve();
+function scan(files){queue=queue.then(()=>readAll(files)).catch(e=>say('Lecture impossible ('+e.message+').'))}
+async function readAll(files){
+  say('Chargement du lecteur…'); await lib(); worker=worker||await Tesseract.createWorker('eng');
+  const unread=[];
+  for(let i=0;i<files.length;i++){
+    say(`Lecture de la capture ${i+1} sur ${files.length}…`);
+    const one=async k=>EVScan.parse((await worker.recognize(await prepare(files[i],k))).data.text);
+    const r=EVScan.combine(await one(1),await one(2));
+    if(!r.rows.length&&!Object.keys(r.totals).length) unread.push(i+1);
+    Object.assign(found.totals,r.totals);
+    for(const row of r.rows){const j=found.rows.findIndex(x=>x.src===row.src&&x.d===row.d); if(j<0)found.rows.push(row); else if(found.rows[j].doubt) found.rows[j]=row}
+  }
+  say(unread.length?'Capture non reconnue : n° '+unread.join(', '):'');
+  review();
+}
+function review(){
+  const box=document.getElementById('review'), known=saved.charges||{};
+  found.rows.sort((a,b)=>a.d.localeCompare(b.d));
+  const fresh=found.rows.filter(r=>r.d.slice(0,7)>='2026-06'), old=found.rows.length-fresh.length;
+  if(!fresh.length&&!Object.keys(found.totals).length){box.innerHTML=old?`<p class="sub">${old} recharge(s) avant juin 2026, déjà comptées.</p>`:'';return}
+  box.innerHTML=`<h3>${fresh.length} recharge(s) lue(s)</h3>`+fresh.map((r,i)=>`<div class="row${r.doubt?' doubt':''}"><label><input type="checkbox" data-i="${i}" ${r.doubt?'':'checked'}> ${esc(r.src)} · ${esc(r.place)}${known[r.src+'|'+r.d]?' · déjà enregistrée':''}${r.doubt?'<br><small>À vérifier : '+r.doubt+'</small>':''}</label><input type="datetime-local" data-f="d" data-i="${i}" value="${EVScan.validTime(r.d)?r.d:''}" aria-label="Date"><input type="number" step="0.01" data-f="kwh" data-i="${i}" value="${r.kwh??''}" aria-label="kWh">${r.src==='bmw'?'<span></span>':`<input type="number" step="0.01" data-f="eur" data-i="${i}" value="${r.eur??''}" aria-label="Euros">`}</div>`).join('')+
+   (old?`<p class="sub">${old} recharge(s) avant juin 2026 ignorée(s), déjà comptées.</p>`:'')+'<div class="btns"><button type="button" class="btn" id="rv-no">Annuler</button><button type="button" class="btn main" id="rv-ok">Ajouter à la conso</button></div>';
+  box.querySelectorAll('[data-f]').forEach(el=>el.onchange=()=>{const r=fresh[el.dataset.i], f=el.dataset.f; r[f]=f==='d'?el.value:(el.value===''?null:+el.value); box.querySelector(`[type=checkbox][data-i="${el.dataset.i}"]`).checked=true});
+  const done=()=>{found={rows:[],totals:{}};box.innerHTML='';document.getElementById('thumbs').replaceChildren()};
+  document.getElementById('rv-no').onclick=done;
+  document.getElementById('rv-ok').onclick=async()=>{
+    const list=[...box.querySelectorAll('[type=checkbox]:checked')].map(c=>fresh[c.dataset.i]);
+    if(list.some(r=>!EVScan.validTime(r.d||'')||r.kwh===null||(r.src!=='bmw'&&r.eur===null))){say('Complète les lignes cochées avant d\'ajouter.');return}
+    say('Enregistrement…');
+    try{apply(await api({action:'charges-add',list:list.map(({src,d,kwh,eur,place,pub})=>({src,d,kwh,eur,place,pub})),totals:found.totals}));done();say(list.length+' recharge(s) enregistrée(s).')}
+    catch(e){say('Non enregistré ('+e.message+'). Recommence dans un instant.')}};
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function editAbo(){
   open('<h2>Abonnement</h2>'+field('Prestataire','name','required maxlength="40" placeholder="Electra, Ionity…"')+field('Prix par mois, en €','price',number)+field('Premier mois','from','type="month" required placeholder="2026-06"')+field('Dernier mois (si arrêté)','to','type="month" placeholder="2026-09"')+actions(),
@@ -197,7 +270,7 @@ function add(list){[...list].filter(f=>f.type.startsWith('image/')).forEach(f=>{
   const d=document.createElement('div'), img=document.createElement('img'), x=document.createElement('button');
   d.className='th'; img.src=URL.createObjectURL(f); img.alt='Capture ajoutée'; x.textContent='×'; x.type='button'; x.title='Retirer';
   x.onclick=e=>{e.stopPropagation();URL.revokeObjectURL(img.src);d.remove()};
-  d.append(img,x,'Aperçu'); thumbs.append(d)})}
+  d.append(img,x); thumbs.append(d)}); const imgs=[...list].filter(f=>f.type.startsWith('image/')); if(imgs.length) scan(imgs)}
 document.getElementById('files').onchange=e=>{add(e.target.files);e.target.value=''};
 ['dragover','dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.toggle('over',t==='dragover');if(t==='drop')add(e.dataTransfer.files)}));
 addEventListener('paste',e=>add(e.clipboardData.files));
