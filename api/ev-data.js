@@ -62,9 +62,13 @@ function apply(data, body) {
     return true;
   }
   if (body.action === "car") {
-    const name = String(body.name || "").trim();
-    if (!name || name.length > 40) return false;
-    data.car = name;
+    // changements de vehicule : data.cars = [{from:'YYYY-MM', name}] ; data.car = nom d'origine
+    const cars = data.cars || [];
+    if (body.del) { data.cars = cars.filter((c) => c.from !== body.del); return data.cars.length < cars.length; }
+    const name = String(body.name || "").trim(), from = body.from || "";
+    if (!name || name.length > 40 || (from && !/^20\d{2}-(0[1-9]|1[0-2])$/.test(from))) return false;
+    if (from) data.cars = cars.filter((c) => c.from !== from).concat({ from, name }).sort((a, b) => a.from.localeCompare(b.from)).slice(-20);
+    else data.car = name;
     return true;
   }
   if (body.action === "abo-add") {
