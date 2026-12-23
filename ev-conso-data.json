@@ -606,7 +606,7 @@
    "eur": null,
    "place": "17 Rue Colbert",
    "pub": false,
-   "man": null
+   "man": 0.17
   },
   "bmw|2026-07-08T13:27": {
    "src": "bmw",
