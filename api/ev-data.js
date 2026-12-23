@@ -64,7 +64,7 @@ function apply(data, body) {
   if (body.action === "abo-add") {
     const a = body.value || {};
     const name = String(a.name || "").trim();
-    if (!name || name.length > 40 || !num(a.price) || !month(a.from) || (a.to && !month(a.to)) || data.abos.length >= 50) return false;
+    if (!name || name.length > 40 || !num(a.price) || !month(a.from) || (a.to && !month(a.to)) || data.abos.length >= 200) return false;
     data.abos.push({ id: Date.now().toString(36), name, price: a.price, from: a.from, to: a.to || "" });
     return true;
   }
