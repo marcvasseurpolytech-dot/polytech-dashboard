@@ -53,6 +53,13 @@
    "price": 4.99,
    "from": "2026-10",
    "to": "2026-10"
+  },
+  {
+   "id": "my00i8yu",
+   "name": "Electra+ Smart",
+   "price": 4.99,
+   "from": "2026-11",
+   "to": "2026-11"
   }
  ],
  "charges": {
