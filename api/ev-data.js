@@ -61,6 +61,12 @@ function apply(data, body) {
     else { if (!(body.eur === null || num(body.eur))) return false; data.charges[ids[0]].man = body.eur; }
     return true;
   }
+  if (body.action === "car") {
+    const name = String(body.name || "").trim();
+    if (!name || name.length > 40) return false;
+    data.car = name;
+    return true;
+  }
   if (body.action === "abo-add") {
     const a = body.value || {};
     const name = String(a.name || "").trim();

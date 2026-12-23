@@ -42,6 +42,7 @@ a{color:var(--teal)}
 dialog{border:0;border-radius:20px;padding:22px;width:min(360px,92vw);margin:auto;color:var(--ink)}dialog::backdrop{background:rgba(16,52,58,.45)}
 label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0}label.f input,label.f select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;font:16px inherit;color:var(--ink);background:#fff}
 .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:600 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.btn.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+#car{display:block;border:0;background:none;padding:2px 0;font:inherit;font-size:13px;color:var(--mut);cursor:pointer;text-align:left}
 .abs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.abs:empty{display:none}
 .ab{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;background:var(--mint2);color:var(--ink);border-radius:999px;padding:2px 8px 2px 2px}
 .ab i{font-style:normal;width:16px;height:16px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:10px}
@@ -78,7 +79,7 @@ footer{margin-top:18px;font-size:12px;color:var(--mut);text-align:center}
 .list input,#review input[type=number],#review input[type=datetime-local]{width:100%;box-sizing:border-box;font:inherit}
 @media(max-width:640px){#review .row{grid-template-columns:1fr 1fr 1fr}#review .row label{grid-column:1/-1}}
 </style></head><body><div class="wrap">
-<header><div class="bolt">⚡</div><div><h1>EV Conso</h1><small>BMW i4 et iX1</small></div><div class="sp"></div>
+<header><div class="bolt">⚡</div><div><h1>EV Conso</h1><button type="button" id="car" title="Changer le nom du véhicule">BMW i4 eDrive40 ✎</button></div><div class="sp"></div>
 <div class="seg" id="years"></div><div class="seg" id="mode"><button data-m="0" class="on">Polytech gratuit</button><button data-m="1">Polytech à 0,2568 €</button></div></header>
 <div id="status" role="status"></div>
 <section class="top" id="top"></section>
@@ -113,6 +114,7 @@ const now=new Date(), nowKey=ym(now.getFullYear(),now.getMonth());
 // total des abonnements sur une annee, jusqu'au mois en cours
 const aboYear=y=>M.reduce((t,_,m)=>t+(ym(y,m)<=nowKey?aboMonth(y,m):0),0);
 const YEARS=()=>{const a=[];for(let y=2023;y<=now.getFullYear();y++)a.push(y);return a};
+const carName=()=>saved.car||'BMW i4 eDrive40';
 function merge(){
   const map=new Map(BASE.map(s=>[ym(s.y,s.m)+'-'+s.v,s]));
   for(const [k,v] of Object.entries(saved.sessions||{})){ if(!v){map.delete(k);continue} const [y,m,car]=k.split('-'); map.set(k,{v:car,y:+y,m:+m-1,...v}) }
@@ -121,6 +123,7 @@ function merge(){
   for(const [k,a] of Object.entries(AUTO)){ const [y,m]=k.split('-'), key=k+'-I4', old=map.get(key);
     map.set(key,{v:'I4',y:+y,m:+m-1,f:a.f,p:a.p,k:(old&&old.k)||EVScan.km(saved.odo,k),auto:a}) }
   S=[...map.values()]; abos=saved.abos||[];
+  document.getElementById('car').textContent=carName()+' ✎';
   maxF=Math.max(1,...S.map(s=>s.f)); maxP=Math.max(1,...S.map(s=>s.p));
 }
 const n=(x,d=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:true});
@@ -185,7 +188,7 @@ const say=t=>document.getElementById('status').textContent=t;
 const dlg=document.getElementById('dlg'), form=document.getElementById('form');
 function apply(j){if(j.sp98)for(const [k,v] of Object.entries(j.sp98)){const [y,m]=k.split('-');(SP[y]=SP[y]||Array(12).fill(null))[m-1]=v}
   if(j.sp98&&Object.keys(j.sp98).length)document.getElementById('src').textContent='relevé automatiquement';
-  saved={sessions:j.sessions||{},abos:j.abos||[],charges:j.charges||{},totals:j.totals||{},odo:j.odo||{}};merge();render()}
+  saved={sessions:j.sessions||{},abos:j.abos||[],charges:j.charges||{},totals:j.totals||{},odo:j.odo||{},car:j.car||''};merge();render()}
 async function api(body){const r=await fetch('/api/ev-data',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
   if(!r.ok)throw new Error(r.status);return r.json()}
 async function save(body){say('Enregistrement…');try{apply(await api(body));say('')}catch(e){say('Non enregistré ('+e.message+'). Recommence dans un instant.')}}
@@ -295,6 +298,10 @@ function review(){
     catch(e){say('Non enregistré ('+e.message+'). Recommence dans un instant.')}};
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
+function editCar(){
+  open('<h2>Véhicule</h2>'+field('Nom du véhicule','name','required maxlength="40"')+actions(),(a,d)=>save({action:'car',name:d.name}));
+  form.elements.name.value=carName();
+}
 function editAbo(){
   open('<h2>Abonnement</h2>'+field('Prestataire','name','required maxlength="40" placeholder="Electra, Ionity…"')+field('Prix par mois, en €','price',number)+field('Premier mois','from','type="month" required placeholder="2026-06"')+field('Dernier mois (si arrêté)','to','type="month" placeholder="2026-09"')+actions(),
     (a,d)=>save({action:'abo-add',value:{name:d.name,price:+d.price,from:d.from,to:d.to}}));
@@ -302,6 +309,7 @@ function editAbo(){
 document.addEventListener('click',e=>{const b=e.target.closest('button');
   if(!b){const mo=e.target.closest('.mo');if(mo&&!e.target.closest('.g'))editMonth(+mo.dataset.mo);return}
   if(b.id==='abo-new')return editAbo();
+  if(b.id==='car')return editCar();
   if(!b.closest('.seg'))return;
   if(b.dataset.y)year=+b.dataset.y;else{mode=+b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b))}render()});
 merge();render();
