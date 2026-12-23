@@ -32,7 +32,15 @@
    "k": 14
   }
  },
- "abos": [],
+ "abos": [
+  {
+   "id": "my00hmoy",
+   "name": "Electra+ Smart",
+   "price": 4.99,
+   "from": "2026-08",
+   "to": "2026-08"
+  }
+ ],
  "charges": {
   "bmw|2026-06-02T06:45": {
    "src": "bmw",
