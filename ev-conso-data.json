@@ -352,6 +352,204 @@
    "place": "Lidl Villers Bocage",
    "pub": true,
    "man": null
+  },
+  "bmw|2026-07-31T10:52": {
+   "src": "bmw",
+   "d": "2026-07-31T10:52",
+   "kwh": 11,
+   "eur": null,
+   "place": "HPC Electra",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-07-30T16:29": {
+   "src": "bmw",
+   "d": "2026-07-30T16:29",
+   "kwh": 11,
+   "eur": null,
+   "place": "Via della Croce 3",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-30T08:58": {
+   "src": "bmw",
+   "d": "2026-07-30T08:58",
+   "kwh": 2,
+   "eur": null,
+   "place": "Via della Croce 3",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-29T16:15": {
+   "src": "bmw",
+   "d": "2026-07-29T16:15",
+   "kwh": 6,
+   "eur": null,
+   "place": "Via della Croce 3",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-28T13:08": {
+   "src": "bmw",
+   "d": "2026-07-28T13:08",
+   "kwh": 13,
+   "eur": null,
+   "place": "Via della Croce 3",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-28T07:53": {
+   "src": "bmw",
+   "d": "2026-07-28T07:53",
+   "kwh": 5,
+   "eur": null,
+   "place": "Via della Croce 3",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-27T16:47": {
+   "src": "bmw",
+   "d": "2026-07-27T16:47",
+   "kwh": 9,
+   "eur": null,
+   "place": "Via della Croce 3",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-27T11:31": {
+   "src": "bmw",
+   "d": "2026-07-27T11:31",
+   "kwh": 19,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-07-26T12:05": {
+   "src": "bmw",
+   "d": "2026-07-26T12:05",
+   "kwh": 38,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-07-24T14:38": {
+   "src": "bmw",
+   "d": "2026-07-24T14:38",
+   "kwh": 29,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-07-24T11:47": {
+   "src": "bmw",
+   "d": "2026-07-24T11:47",
+   "kwh": 32,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-07-24T09:38": {
+   "src": "bmw",
+   "d": "2026-07-24T09:38",
+   "kwh": 44,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-07-23T14:53": {
+   "src": "bmw",
+   "d": "2026-07-23T14:53",
+   "kwh": 43,
+   "eur": null,
+   "place": "HPC IONITY",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-07-23T11:43": {
+   "src": "bmw",
+   "d": "2026-07-23T11:43",
+   "kwh": 47,
+   "eur": null,
+   "place": "HPC Electra",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-07-22T10:07": {
+   "src": "bmw",
+   "d": "2026-07-22T10:07",
+   "kwh": 21,
+   "eur": null,
+   "place": "17 Rue Colbert",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-21T13:36": {
+   "src": "bmw",
+   "d": "2026-07-21T13:36",
+   "kwh": 14,
+   "eur": null,
+   "place": "17 Rue Colbert",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-18T16:39": {
+   "src": "bmw",
+   "d": "2026-07-18T16:39",
+   "kwh": 46,
+   "eur": null,
+   "place": "HPC/AC Electra",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-07-18T11:06": {
+   "src": "bmw",
+   "d": "2026-07-18T11:06",
+   "kwh": 27,
+   "eur": null,
+   "place": "HPC Electra",
+   "pub": true,
+   "man": null
+  },
+  "bmw|2026-07-18T11:05": {
+   "src": "bmw",
+   "d": "2026-07-18T11:05",
+   "kwh": 0,
+   "eur": null,
+   "place": "Rue de Montlhéry",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-17T16:08": {
+   "src": "bmw",
+   "d": "2026-07-17T16:08",
+   "kwh": 5,
+   "eur": null,
+   "place": "17 Rue Colbert",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-11T16:25": {
+   "src": "bmw",
+   "d": "2026-07-11T16:25",
+   "kwh": 3,
+   "eur": null,
+   "place": "17 Rue Colbert",
+   "pub": false,
+   "man": null
+  },
+  "bmw|2026-07-08T13:27": {
+   "src": "bmw",
+   "d": "2026-07-08T13:27",
+   "kwh": 3,
+   "eur": null,
+   "place": "17 Rue Colbert",
+   "pub": false,
+   "man": null
   }
  },
  "totals": {
