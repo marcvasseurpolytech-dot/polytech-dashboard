@@ -39,6 +39,13 @@
    "price": 4.99,
    "from": "2026-08",
    "to": "2026-08"
+  },
+  {
+   "id": "my00hnr5",
+   "name": "Ionity Power",
+   "price": 11.99,
+   "from": "2026-08",
+   "to": "2026-08"
   }
  ],
  "charges": {
